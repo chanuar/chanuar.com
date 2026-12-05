@@ -9,16 +9,17 @@ export function RouteError() {
     <div className="portfolio-shell">
       <title>{t('routeError.metaTitle')}</title>
       <meta name="robots" content="noindex, nofollow" />
-      <meta name="theme-color" content="#131319" />
+      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6f9" />
+      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101219" />
       <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-      <a className="portfolio-skip" href="#main-content">
+      <a className="skip" href="#main-content">
         {t('shell.skip')}
       </a>
-      <main id="main-content" className="portfolio-not-found" tabIndex={-1}>
-        <p className="portfolio-not-found__code">500</p>
+      <main id="main-content" className="wrap not-found" tabIndex={-1}>
+        <p className="mono">500</p>
         <h1>{t('routeError.title')}</h1>
-        <span>{t('routeError.description')}</span>
-        <Link className="portfolio-button" to="/">
+        <p>{t('routeError.description')}</p>
+        <Link className="button primary" to="/">
           {t('routeError.action')}
         </Link>
       </main>

@@ -50,7 +50,8 @@ describe('application router', () => {
           ? 'property'
           : 'rel';
       if (tag.getAttribute('name') === 'viewport') continue;
-      const selector = `${tag.localName}[${attribute}="${tag.getAttribute(attribute)}"]`;
+      const media = tag.getAttribute('media');
+      const selector = `${tag.localName}[${attribute}="${tag.getAttribute(attribute)}"]${media ? `[media="${media}"]` : ''}`;
       expect(document.querySelectorAll(selector)).toHaveLength(1);
       expect(document.querySelector(selector)).toHaveAttribute(
         tag.localName === 'link' ? 'href' : 'content',
@@ -162,7 +163,7 @@ describe('application router', () => {
 
     render(<RouterProvider router={router} />);
 
-    expect(await screen.findByRole('heading', { name: 'Algo salió mal.' })).toBeVisible();
+    expect(await screen.findByRole('heading', { name: 'Algo salió mal' })).toBeVisible();
     expect(screen.queryByText('private error details')).not.toBeInTheDocument();
     expect(document.querySelectorAll('title')).toHaveLength(1);
     expect(document.title).toBe('Algo salió mal - chanuar.com');
@@ -177,9 +178,9 @@ describe('application router', () => {
   });
 
   it.each([
-    ['home', '/', 'Carlos Chanuar | Software Developer', '#131319', '/', 'es_ES'],
-    ['home', '/en', 'Carlos Chanuar | Software Developer', '#131319', '/en', 'en_US'],
-    ['notFound', '/missing', 'Página no encontrada - chanuar.com', '#131319', null, 'es_ES'],
+    ['home', '/', 'Carlos Chanuar | Software Developer', '#f4f6f9', '/', 'es_ES'],
+    ['home', '/en', 'Carlos Chanuar | Software Developer', '#f4f6f9', '/en', 'en_US'],
+    ['notFound', '/missing', 'Página no encontrada - chanuar.com', '#f4f6f9', null, 'es_ES'],
   ] as const)(
     'applies %s metadata at %s',
     async (page, path, title, theme, canonicalPath, locale) => {

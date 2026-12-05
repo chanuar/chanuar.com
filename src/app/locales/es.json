@@ -4,133 +4,121 @@
     "skip": "Saltar al contenido",
     "home": "chanuar.com, inicio",
     "navigation": "Navegación principal",
+    "menu": "Menú",
+    "work": "Trabajo",
+    "ai": "IA",
     "projects": "Proyectos",
+    "about": "Sobre mí",
     "contact": "Contacto",
-    "contactTitle": "¿Hablamos?",
-    "experience": "Experiencia",
-    "writeMessage": "Escribir un mensaje"
+    "place": "Islas Canarias"
   },
   "home": {
     "role": "Desarrollador full stack",
-    "explore": "Ver mi experiencia",
-    "projectsLabel": "01 / Proyectos seleccionados",
-    "inUse": "En uso",
-    "challenge": "El reto",
-    "response": "La respuesta",
-    "contribution": "Mi aportación",
-    "result": "Resultado",
-    "skinfolio": {
-      "subtitle": "Colección personal · App + collector",
-      "challenge": "Entender una colección creciente sin perderse entre skins y chromas.",
-      "response": "Desarrollé la interfaz en React y TypeScript y el collector en Node.js que sincroniza mi colección desde el cliente de League con Supabase.",
-      "pipelineLabel": "Decisión técnica",
-      "pipeline": "Separé el catálogo público de CommunityDragon de los datos personales de la colección. Así puedo actualizar skins e imágenes sin duplicarlas en la base de datos.",
-      "result": "Una colección consultable por campeón, propiedad y rareza, con ofertas, chromas y registro de adquisiciones.",
-      "visualTitle": "Mi colección de League",
-      "summary": "Sincroniza mi colección desde el cliente de League y permite consultar skins, chromas, ofertas y adquisiciones."
+    "hero": {
+      "byline": "Carlos Chanuar · Islas Canarias",
+      "title": "Desarrollo aplicaciones de principio a fin, del backend en Java a la interfaz en React",
+      "lede": "Desarrollador full stack en Bitbox / IKEA. Trabajo en la modernización de sistemas en producción y en la integración de agentes de IA en el desarrollo.",
+      "work": "Ver mi trabajo",
+      "contact": "Escríbeme"
     },
-    "menubox": {
-      "subtitle": "Pedidos de equipo · App + scraper",
-      "challenge": "Coordinar el pedido semanal de varias personas sin perder elecciones.",
-      "response": "Desarrollé el flujo de pedidos, la administración y un scraper en Python y Playwright que extrae menús y horarios públicos de 14 restaurantes.",
-      "pipelineLabel": "Decisión técnica",
-      "pipeline": "El scraper valida cada catálogo antes de publicarlo de forma atómica. Cada persona recupera su pedido con un token y la base de datos controla quién puede modificarlo.",
-      "result": "El equipo puede elegir platos, revisar el total y editar su selección mientras el pedido esté abierto, con un resumen común para organizarlo.",
-      "walkthrough": {
-        "toggle": "Ver cómo funciona",
-        "title": "De elegir a tenerlo apuntado.",
-        "note": "Interfaz real · Pedido de ejemplo",
-        "zoom": "Ampliar captura",
-        "enlarge": "Ampliar captura: {{step}} (se abre en una pestaña nueva)",
-        "choose": {
-          "title": "Elige tus platos",
-          "caption": "Explora la carta, añade las cantidades que quieras y deja una nota para cada plato.",
-          "alt": "Carta de MenuBox con una hamburguesa La clásica de 8,50 € y unas patatas de 3,00 €, una unidad de cada plato seleccionada."
-        },
-        "review": {
-          "title": "Revisa tu pedido",
-          "caption": "Comprueba los platos y el total, indica tu nombre y envía tu selección.",
-          "alt": "Resumen del pedido de ejemplo para Alex: La clásica y patatas, total de 11,50 €, con el botón Enviar pedido."
-        },
-        "confirm": {
-          "title": "Confirma y modifica",
-          "caption": "Recupera la confirmación desde este navegador y haz cambios mientras el pedido siga abierto.",
-          "alt": "Confirmación de MenuBox: Apuntado, Alex. Ticket de 11,50 € y botón Editar pedido."
-        }
-      },
-      "visualTitle": "Pedidos de comida para el equipo",
-      "summary": "Gestiona los pedidos del equipo y recoge cartas y horarios de 14 restaurantes mediante un scraper."
+    "desk": {
+      "label": "Proyectos sobre la mesa",
+      "caption": "Proyectos personales: SanrioGang Archive, MenuBox, RTLS y Skinfolio",
+      "sanriogang": "SanrioGang Archive, archivo de un grupo de música",
+      "menubox": "MenuBox, pedidos de comida del equipo",
+      "rtls": "RTLS, localización en interiores con UWB",
+      "skinfolio": "Skinfolio, mi colección de League of Legends",
+      "order": "PEDIDO",
+      "fries": "Patatas"
     },
-    "sanriogang": {
-      "subtitle": "Web musical · Diseño y desarrollo",
-      "challenge": "Dar al grupo un espacio propio donde reunir su música, imágenes y recuerdos.",
-      "response": "Un archivo digital que reúne canciones, fotografías y fragmentos del grupo con identidad propia.",
-      "designLabel": "El diseño",
-      "design": "Una estética de collage construida alrededor del logo del grupo, con galerías, vídeo y navegación adaptada a móvil.",
-      "visualTitle": "Archivo musical de SanrioGang",
-      "summary": "Reuní las canciones, fotos y recuerdos de SanrioGang en una web. El logo del grupo marcó el camino para diseñarla como un collage."
-    },
-    "technologiesLabel": "02 / Herramientas de trabajo",
-    "technologiesTitle": "Tecnologías",
-    "technologiesList": "Tecnologías que utilizo",
-    "introduction": "En Bitbox / IKEA desarrollo herramientas para el equipo de soporte. Por mi cuenta he hecho un archivo para un grupo de música, un catálogo para mis skins de League y una app para pedir la comida entre todos.",
-    "experience": {
-      "title": "Experiencia profesional",
-      "present": "actualidad",
-      "introduction": "Desde 2025 trabajo en aplicaciones internas, automatización y datos, e impulso las bases para incorporar agentes de IA al departamento.",
-      "support": {
-        "title": "Análisis de soporte con IA",
-        "description": "Desarrollé una herramienta para visualizar estadísticas del helpdesk, consultar los datos mediante agentes de IA y categorizar tickets automáticamente con LLMs. Diseñé su modelo de datos en PostgreSQL, normalizado hasta 5NF, y realicé tareas de mantenimiento y gestión de bases de datos."
+    "work": {
+      "title": "Trabajo en Bitbox / IKEA",
+      "introduction": "Desde 2025 trabajo en la modernización de un backend heredado y su base de datos central, en el desarrollo de nuevas interfaces y en la adopción de agentes de IA en el departamento.",
+      "role": "Puesto",
+      "since": "Desde",
+      "backend": {
+        "title": "De un backend heredado a un monolito modular",
+        "description": "Reescribimos el backend y la base de datos central de una aplicación con años de historia, con módulos de límites claros que se comunican por eventos."
       },
-      "agents": {
-        "title": "Desarrollo con agentes",
-        "description": "Diseñé un harness agéntico y un flujo de desarrollo asistido por agentes, estableciendo las bases para su adopción en el departamento."
+      "nextjs": {
+        "title": "Una aplicación reconstruida con Next.js",
+        "description": "Interfaz nueva con React y TypeScript, vulnerabilidades corregidas y tests end-to-end."
       },
-      "data": {
-        "title": "Procesos de datos a escala",
-        "description": "Refactoricé consultas SQL críticas para la generación y el envío de extractos a cientos de miles de usuarios al mes."
+      "statements": {
+        "title": "Extractos para cientos de miles de usuarios",
+        "description": "Reescribí las consultas SQL críticas que generan y envían los extractos cada mes."
       },
       "quality": {
-        "title": "Calidad integrada en el desarrollo",
-        "description": "Introduje prácticas de testing para prevenir regresiones y CI/CD con pruebas y comprobaciones de formato obligatorias. Automaticé las convenciones de código con Git Hooks y Husky."
-      },
-      "modernization": {
-        "title": "Modernización de aplicaciones",
-        "description": "Reconstruí una aplicación con Next.js y React, renovando la interfaz y corrigiendo vulnerabilidades existentes."
-      },
-      "backend": {
-        "title": "Renovación del backend",
-        "description": "Colaboré con otros dos desarrolladores en la reescritura del backend y la base de datos central de una aplicación para reducir años de deuda técnica y mejorar su mantenibilidad."
+        "title": "Tests y quality gates en CI/CD",
+        "description": "Tests contra regresiones y CI/CD con quality gates: si fallan los tests o el formato, no se fusiona."
       }
     },
-    "education": {
-      "title": "Formación",
-      "current": "En curso",
-      "degree": "Ingeniería Informática",
-      "context": "A distancia, mientras trabajo.",
-      "diploma": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)"
+    "ai": {
+      "title": "Agentes que trabajan como el equipo",
+      "introduction": "La mayor parte de este trabajo es interno, así que aquí se describe cómo está construido.",
+      "harness": "Arnés agéntico",
+      "request": {
+        "title": "Petición",
+        "description": "Una épica o tarea del backlog"
+      },
+      "planning": {
+        "title": "Planificación",
+        "description": "Un agente divide la tarea y lee el contexto del repositorio"
+      },
+      "implementation": {
+        "title": "Implementación",
+        "description": "Agentes con skills y herramientas"
+      },
+      "gates": {
+        "title": "Quality gates",
+        "description": "Las mismas pruebas que el código escrito a mano"
+      },
+      "review": {
+        "title": "Revisión humana",
+        "description": "Una persona decide qué se fusiona"
+      },
+      "helpdesk": {
+        "title": "Analítica de helpdesk con LLMs",
+        "description": "Tickets clasificados por LLMs, agrupados por embeddings y consultables en lenguaje natural sobre un modelo PostgreSQL en 5FN."
+      },
+      "repositories": {
+        "title": "Mis repositorios, preparados para agentes",
+        "description": "Cada uno trae su <code>AGENTS.md</code> y skills versionadas, así que el agente sigue mis reglas de tests, accesibilidad y commits.",
+        "link": "Ver el AGENTS.md de esta web"
+      }
     },
-    "contact": "Contactar",
-    "source": "Ver código de {{project}}",
-    "projectsIntro": "Un archivo musical, un plano en tiempo real y dos herramientas que uso en mi día a día.",
-    "visitProject": "Explorar proyecto",
-    "desk": "Índice de proyectos",
-    "projectsTitle": "Proyectos",
-    "projectDetails": "Dentro de {{project}}: decisiones y desarrollo",
-    "technologiesIntro": "Herramientas que utilizo en el trabajo y en mis proyectos.",
-    "featured": "Archivo musical",
-    "rtls": {
-      "subtitle": "Localización en interiores · Hardware y software",
-      "visualTitle": "De la señal al plano",
-      "demo": "Captura con datos simulados",
-      "visit": "Ver interfaz en GitHub",
-      "source": "Ver motor de posicionamiento en GitHub",
-      "summary": "¿Dónde está una etiqueta dentro de una farmacia? Cuatro anclas de banda ultraancha (UWB) miden distancias. El sistema las convierte en una posición sobre el plano y guarda el recorrido para poder reproducirlo.",
-      "challenge": "Seguir una etiqueta en interiores e interpretar qué pasó cuando la señal se pierde.",
-      "response": "El motor en Python recibe las mediciones por MQTT, estima la posición y la guarda en PostgreSQL. FastAPI envía las posiciones a la interfaz React por WebSocket.",
-      "pipelineLabel": "Decisión técnica",
-      "pipeline": "El plano distingue las posiciones recientes de las antiguas. La reproducción conserva los huecos del historial para que una pérdida de señal se vea como tal.",
-      "result": "Se puede reproducir un periodo, ver el mapa de calor de sus muestras y consultar la calidad de la señal."
+    "projects": {
+      "title": "Proyectos personales",
+      "introduction": "Aplicaciones que he diseñado y desarrollado fuera del trabajo. Todas están en uso.",
+      "stack": "Stack",
+      "source": "Código",
+      "scraping": "Extracción",
+      "transport": "Transporte",
+      "engine": "Motor",
+      "data": "Datos",
+      "contribution": "Papel",
+      "designAndDevelopment": "Diseño y desarrollo",
+      "menubox": "El pedido semanal de comida de mi equipo. Un scraper en Python valida y publica las cartas y horarios de 14 restaurantes.",
+      "rtls": "¿Dónde está una etiqueta dentro de una farmacia? Cuatro anclas UWB miden distancias y el plano muestra la posición y el recorrido.",
+      "sanriogang": "Canciones, fotos y recuerdos de un grupo de música, con un collage construido alrededor de su logo.",
+      "skinfolio": "Mi colección de League of Legends sincronizada desde el cliente del juego: skins, chromas, ofertas e historial de adquisiciones.",
+      "more": "Más en GitHub, como mis extensiones de navegador y el código de esta web"
+    },
+    "about": {
+      "title": "Sobre mí",
+      "introduction": "Me formé en Desarrollo de Aplicaciones Multiplataforma y ahora estudio Ingeniería Informática en la UOC mientras trabajo. Fuera del trabajo desarrollo proyectos propios como los de esta página.",
+      "background": "Trayectoria",
+      "ongoing": "En curso",
+      "degree": "Ingeniería Informática · UOC",
+      "diploma": "CFGS DAM · CIFP Villa de Agüimes",
+      "stack": "Stack",
+      "ai": "IA",
+      "data": "Datos"
+    },
+    "contact": {
+      "title": "Una postal desde Canarias",
+      "introduction": "Para proyectos, oportunidades o cualquier pregunta, escríbeme aquí o por email.",
+      "stamp": "ESPAÑA"
     }
   },
   "contactForm": {
@@ -138,7 +126,7 @@
     "messageHint": "Entre {{min}} y {{max}} caracteres.",
     "privacySummary": "Carlos Alberto Chanuar Martínez es el responsable de los datos que envías. Tu nombre, email y mensaje llegan a mi correo mediante EmailJS para revisar y atender tu consulta.",
     "privacyRights": "Puedes solicitar acceso, rectificación o eliminación de tus datos escribiendo a",
-    "privacyDetails": "Más información sobre tus datos",
+    "privacyDetails": "Cómo trato tus datos",
     "privacyStorage": "Esta web no mantiene una base de datos de mensajes. Los mensajes recibidos se gestionan en mi buzón de correo; si quieres que elimine el tuyo, puedes solicitarlo por email.",
     "privacyProvider": "EmailJS informa de que procesa los envíos en servidores de Estados Unidos y utiliza cláusulas contractuales tipo para las transferencias internacionales. Puedes consultar sus condiciones de tratamiento y conservación en su",
     "privacyProviderLink": "política de privacidad",
@@ -154,13 +142,13 @@
     "submit": "Enviar mensaje"
   },
   "notFound": {
-    "title": "Esta página no existe.",
+    "title": "Esta página no existe",
     "description": "Puede que la dirección haya cambiado o que nunca haya estado aquí.",
     "action": "Volver al portfolio"
   },
   "routeError": {
     "metaTitle": "Algo salió mal - chanuar.com",
-    "title": "Algo salió mal.",
+    "title": "Algo salió mal",
     "description": "No se pudo cargar esta página.",
     "action": "Volver al portfolio"
   },

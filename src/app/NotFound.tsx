@@ -5,11 +5,11 @@ export function NotFound() {
   const { t } = useTranslation();
 
   return (
-    <main id="main-content" className="portfolio-not-found" tabIndex={-1}>
-      <p className="portfolio-not-found__code">404</p>
+    <main id="main-content" className="wrap not-found" tabIndex={-1}>
+      <p className="mono">404</p>
       <h1>{t('notFound.title')}</h1>
-      <span>{t('notFound.description')}</span>
-      <Link className="portfolio-button" to="/">
+      <p>{t('notFound.description')}</p>
+      <Link className="button primary" to="/">
         {t('notFound.action')}
       </Link>
     </main>

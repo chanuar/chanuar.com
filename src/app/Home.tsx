@@ -1,370 +1,429 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useRef } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
+import { ContactForm } from './ContactForm';
+import { usePortfolioMotion } from './usePortfolioMotion';
 
-const TECHNOLOGIES = [
-  ['PostgreSQL', 'postgresql/postgresql-original.svg'],
-  ['Next.js', 'nextjs/nextjs-original.svg'],
-  ['Astro', 'astro/astro-original.svg'],
-  ['React', 'react/react-original.svg'],
-  ['JavaScript', 'javascript/javascript-original.svg'],
-  ['TypeScript', 'typescript/typescript-original.svg'],
-  ['Java', 'java/java-original.svg'],
-  ['Python', 'python/python-original.svg'],
-  ['FastAPI', 'fastapi/fastapi-original.svg'],
-  ['Spring Boot', 'spring/spring-original.svg'],
-  ['HTML', 'html5/html5-original.svg'],
-  ['CSS', 'css3/css3-original.svg'],
-  ['Node.js', 'nodejs/nodejs-original.svg'],
-  ['Vite', 'vitejs/vitejs-original.svg'],
-  ['Supabase', 'supabase/supabase-original.svg'],
-  ['Git', 'git/git-original.svg'],
-  ['GitHub', 'github/github-original.svg'],
-  ['Docker', 'docker/docker-original.svg'],
-];
+type Fact = {
+  label: string;
+  value: string;
+  href?: string;
+  translate?: boolean;
+};
 
-const PROJECTS = [
+type Project = {
+  id: 'menubox' | 'rtls' | 'sanriogang' | 'skinfolio';
+  name: string;
+  url: string;
+  layout: 'featured' | 'featured reverse' | 'wide' | 'narrow';
+  facts: Fact[];
+};
+
+const WORK_CASES = [
+  ['backend', 'Spring Modulith · Clean Architecture · CQRS'],
+  ['nextjs', 'Next.js · React · TypeScript · Playwright'],
+  ['statements', 'SQL · PostgreSQL'],
+  ['quality', 'JUnit 5 · Mockito · Testcontainers · Husky'],
+] as const;
+
+const HARNESS_STEPS = [
+  ['request', 'backlog'],
+  ['planning', 'AGENTS.md'],
+  ['implementation', 'MCP'],
+  ['gates', 'JUnit · CI'],
+  ['review', 'review'],
+] as const;
+
+const PROJECTS: Project[] = [
   {
-    id: 'sanriogang',
-    name: 'SanrioGang Archive',
-    url: 'https://sanriogangarchive.com',
-    source: null,
-    tags: ['Astro', 'TypeScript', 'HTML', 'CSS'],
+    id: 'menubox',
+    name: 'MenuBox',
+    url: 'https://menubox.chanuar.com',
+    layout: 'featured',
+    facts: [
+      { label: 'stack', value: 'React · Python · Supabase' },
+      { label: 'scraping', value: 'Playwright' },
+      { label: 'source', value: 'GitHub', href: 'https://github.com/chanuar/MenuBox' },
+    ],
   },
   {
     id: 'rtls',
     name: 'RTLS',
     url: 'https://github.com/chanuar/rtls-frontend',
-    source: 'https://github.com/chanuar/rtls-backend',
-    tags: ['UWB', 'MQTT', 'Python', 'PostgreSQL', 'React'],
+    layout: 'wide',
+    facts: [
+      { label: 'stack', value: 'Python · FastAPI · React' },
+      { label: 'transport', value: 'MQTT · WebSocket' },
+      { label: 'engine', value: 'GitHub', href: 'https://github.com/chanuar/rtls-backend' },
+    ],
+  },
+  {
+    id: 'sanriogang',
+    name: 'SanrioGang Archive',
+    url: 'https://sanriogangarchive.com',
+    layout: 'narrow',
+    facts: [
+      { label: 'stack', value: 'Astro · TypeScript' },
+      { label: 'contribution', value: 'designAndDevelopment', translate: true },
+    ],
   },
   {
     id: 'skinfolio',
     name: 'Skinfolio',
     url: 'https://skinfolio.chanuar.com',
-    source: 'https://github.com/chanuar/skinfolio',
-    tags: ['React', 'TypeScript', 'Node.js', 'Supabase'],
+    layout: 'featured reverse',
+    facts: [
+      { label: 'stack', value: 'React · Node.js · Supabase' },
+      { label: 'data', value: 'CommunityDragon' },
+      { label: 'source', value: 'GitHub', href: 'https://github.com/chanuar/skinfolio' },
+    ],
   },
-  {
-    id: 'menubox',
-    name: 'MenuBox',
-    url: 'https://menubox.chanuar.com',
-    source: 'https://github.com/chanuar/MenuBox',
-    tags: ['React', 'TypeScript', 'Python', 'Playwright', 'Supabase'],
-  },
+];
+
+const STACK = [
+  ['Backend', 'Java · Spring · Node.js · Python'],
+  ['Frontend', 'React · Next.js · TypeScript · Astro'],
+  ['ai', 'LLMs · MCP · Embeddings'],
+  ['data', 'PostgreSQL · Supabase · Flyway'],
+  ['Testing', 'JUnit 5 · Testcontainers · Playwright'],
 ] as const;
 
 export function Home() {
-  const { t } = useTranslation();
-  const [walkthroughOpen, setWalkthroughOpen] = useState(false);
+  const { t, i18n } = useTranslation();
+  const main = useRef<HTMLElement>(null);
+  const headline = useRef<HTMLSpanElement>(null);
+  usePortfolioMotion(main, headline);
 
   return (
-    <main id="main-content" className="portfolio-main" tabIndex={-1}>
-      <section className="portfolio-hero" aria-labelledby="portfolio-title">
-        <div className="portfolio-hero__layout">
-          <div className="portfolio-hero__content">
-            <p className="portfolio-label portfolio-hero__role">{t('home.role')}</p>
-            <h1 id="portfolio-title" aria-label="Carlos Alberto Chanuar Martínez">
-              <span>Carlos</span>
-              <span>Chanuar.</span>
-            </h1>
-            <p className="portfolio-hero__introduction">{t('home.introduction')}</p>
-            <div className="portfolio-hero__links">
-              <a className="portfolio-button" href="#experiencia">
-                {t('home.explore')} <span aria-hidden="true">↓</span>
-              </a>
-              <a className="portfolio-text-link" href="#contacto">
-                {t('home.contact')} <span aria-hidden="true">↗</span>
-              </a>
+    <main id="main-content" ref={main} tabIndex={-1}>
+      <div className="wrap hero">
+        <div>
+          <p className="hero-byline" data-enter>
+            {t('home.hero.byline')}
+          </p>
+          <h1 data-enter>
+            <span key={i18n.language} ref={headline}>
+              {t('home.hero.title')}
+            </span>
+          </h1>
+          <p className="lede" data-enter>
+            {t('home.hero.lede')}
+          </p>
+          <div className="hero-actions" data-enter>
+            <a className="button primary" href="#experiencia">
+              {t('home.hero.work')}
+            </a>
+            <a className="button secondary" href="#contacto">
+              {t('home.hero.contact')}
+            </a>
+          </div>
+        </div>
+
+        <figure className="desk-figure">
+          <div className="desk">
+            <ul className="desk-items" aria-label={t('home.desk.label')}>
+              <li className="slot-sleeve" data-enter>
+                <a className="object sleeve" href="#sanriogang">
+                  <img src="/projects/sanriogang.jpg" alt="" width="1440" height="960" />
+                  <span className="sr-only">{t('home.desk.sanriogang')}</span>
+                </a>
+              </li>
+              <li className="slot-receipt" data-enter>
+                <a className="object receipt" href="#menubox">
+                  <span className="sr-only">{t('home.desk.menubox')}</span>
+                  <span aria-hidden="true">
+                    <b>MENUBOX</b>
+                    <span className="line">
+                      <span>{t('home.desk.order')} 014</span>
+                      <span>ALEX</span>
+                    </span>
+                    <hr />
+                    <span className="line">
+                      <span>1 × La clásica</span>
+                      <span>8,50</span>
+                    </span>
+                    <span className="line">
+                      <span>1 × {t('home.desk.fries')}</span>
+                      <span>3,00</span>
+                    </span>
+                    <hr />
+                    <span className="line total">
+                      <span>TOTAL</span>
+                      <span>11,50 €</span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+              <li className="slot-blueprint" data-enter>
+                <a className="object blueprint" href="#rtls">
+                  <span className="sr-only">{t('home.desk.rtls')}</span>
+                  <svg
+                    viewBox="0 0 240 170"
+                    aria-hidden="true"
+                    fontFamily="'IBM Plex Mono', monospace"
+                    fontSize="8"
+                    fill="#dfe7ff"
+                  >
+                    <path
+                      d="M10 10 H230 V160 H10 Z M10 70 H90 M150 10 V70 M150 110 V160"
+                      fill="none"
+                      stroke="#dfe7ff"
+                      strokeWidth="1.5"
+                    />
+                    <path
+                      d="M40 130 C 70 120, 80 95, 110 92 S 170 60, 196 42"
+                      fill="none"
+                      stroke="#ffd166"
+                      strokeWidth="1.5"
+                      strokeDasharray="3 4"
+                    />
+                    <circle cx="196" cy="42" r="5" fill="#ffd166" />
+                    <text x="204" y="45">
+                      T0
+                    </text>
+                    <g fill="none" stroke="#dfe7ff">
+                      <rect x="14" y="14" width="8" height="8" />
+                      <rect x="218" y="14" width="8" height="8" />
+                      <rect x="14" y="148" width="8" height="8" />
+                      <rect x="218" y="148" width="8" height="8" />
+                    </g>
+                    <text x="26" y="22">
+                      A0
+                    </text>
+                    <text x="202" y="22">
+                      A1
+                    </text>
+                    <text x="26" y="155">
+                      A2
+                    </text>
+                    <text x="202" y="155">
+                      A3
+                    </text>
+                  </svg>
+                </a>
+              </li>
+              <li className="slot-card" data-enter>
+                <a className="object card" href="#skinfolio">
+                  <span className="sr-only">{t('home.desk.skinfolio')}</span>
+                  <span className="card-face" aria-hidden="true">
+                    <span>
+                      Skinfolio<small>Aatrox · 0/12</small>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <figcaption className="mono">{t('home.desk.caption')}</figcaption>
+        </figure>
+      </div>
+
+      <section id="experiencia" aria-labelledby="work-title" tabIndex={-1}>
+        <div className="wrap work-layout">
+          <div className="work-intro" data-reveal>
+            <h2 id="work-title">{t('home.work.title')}</h2>
+            <p>{t('home.work.introduction')}</p>
+            <dl className="ticket mono">
+              <div>
+                <dt>{t('home.work.role')}</dt>
+                <dd>Software Developer</dd>
+              </div>
+              <div>
+                <dt>{t('home.work.since')}</dt>
+                <dd>2025</dd>
+              </div>
+              <div>
+                <dt>Backend</dt>
+                <dd>Java 21/25 · Spring Boot</dd>
+              </div>
+              <div>
+                <dt>Frontend</dt>
+                <dd>React · Next.js · TypeScript</dd>
+              </div>
+            </dl>
+          </div>
+          <ul className="cases">
+            {WORK_CASES.map(([id, stack]) => (
+              <li key={id} data-reveal>
+                <h3>{t(`home.work.${id}.title`)}</h3>
+                <p>{t(`home.work.${id}.description`)}</p>
+                <span className="mono">{stack}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="ia" aria-labelledby="ai-title" tabIndex={-1}>
+        <div className="wrap">
+          <div className="section-head" data-reveal>
+            <h2 id="ai-title">{t('home.ai.title')}</h2>
+            <p>{t('home.ai.introduction')}</p>
+          </div>
+          <div className="ai-layout">
+            <figure className="run" data-reveal>
+              <figcaption className="run-head mono">
+                <strong>{t('home.ai.harness')}</strong>
+                <span>Bitbox / IKEA · 2025</span>
+              </figcaption>
+              <ol className="steps">
+                {HARNESS_STEPS.map(([id, tool], index) => (
+                  <li key={id}>
+                    <span className="step-dot" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <span className="step-line" aria-hidden="true" />
+                    <div>
+                      <strong>{t(`home.ai.${id}.title`)}</strong>
+                      <p>{t(`home.ai.${id}.description`)}</p>
+                    </div>
+                    <span className="mono">{tool}</span>
+                  </li>
+                ))}
+              </ol>
+            </figure>
+            <div className="ai-notes">
+              <div data-reveal>
+                <h3>{t('home.ai.helpdesk.title')}</h3>
+                <p>{t('home.ai.helpdesk.description')}</p>
+                <span className="mono">LLMs · Embeddings · Tool calling</span>
+              </div>
+              <div data-reveal>
+                <h3>{t('home.ai.repositories.title')}</h3>
+                <p>
+                  <Trans
+                    i18nKey="home.ai.repositories.description"
+                    components={{ code: <code /> }}
+                  />
+                </p>
+                <a href="https://github.com/chanuar/chanuar.com/blob/main/AGENTS.md">
+                  {t('home.ai.repositories.link')}
+                </a>
+              </div>
             </div>
           </div>
-          <a href="#sanriogang" className="portfolio-record">
-            <span className="portfolio-record__art">
-              <img
-                src="/projects/sanriogang.jpg"
-                alt=""
-                width="1440"
-                height="960"
-                fetchPriority="high"
-              />
-            </span>
-            <span className="portfolio-record__caption">
-              <span className="portfolio-label">{t('home.featured')}</span>{' '}
-              <span>
-                SanrioGang Archive <span aria-hidden="true">↘</span>
-              </span>
-            </span>
-          </a>
         </div>
-        <nav className="portfolio-index" aria-label={t('home.desk')}>
-          {PROJECTS.map((project, index) => (
-            <a key={project.id} href={`#${project.id}`}>
-              <span className="portfolio-label">0{index + 1} /</span> {project.name}
-              <span aria-hidden="true">↘</span>
-            </a>
-          ))}
-        </nav>
       </section>
 
-      <section
-        id="proyectos"
-        className="portfolio-projects"
-        aria-labelledby="projects-title"
-        tabIndex={-1}
-      >
-        <div className="portfolio-section-heading">
-          <div>
-            <p className="portfolio-label">{t('home.projectsLabel')}</p>
-            <h2 id="projects-title">{t('home.projectsTitle')}</h2>
+      <section id="proyectos" aria-labelledby="projects-title" tabIndex={-1}>
+        <div className="wrap">
+          <div className="section-head" data-reveal>
+            <h2 id="projects-title">{t('home.projects.title')}</h2>
+            <p>{t('home.projects.introduction')}</p>
           </div>
-          <p>{t('home.projectsIntro')}</p>
-        </div>
-        <div className="portfolio-project-list">
-          {PROJECTS.map((project, index) => (
-            <article
-              id={project.id}
-              tabIndex={-1}
-              className={`portfolio-project portfolio-project--${project.id}`}
-              key={project.id}
-            >
-              <a
-                className="portfolio-project__link"
-                href={project.url}
+          <div className="projects">
+            {PROJECTS.map((project) => (
+              <article
+                key={project.id}
+                id={project.id}
+                className={`project ${project.layout}`}
                 aria-labelledby={`${project.id}-title`}
-                aria-describedby={`${project.id}-summary`}
+                tabIndex={-1}
+                data-reveal
               >
-                <div className="portfolio-project__heading">
-                  <span className="portfolio-project__number">0{index + 1}</span>
-                  <div className="portfolio-project__title">
-                    <p>{t(`home.${project.id}.subtitle`)}</p>
-                    <h3 id={`${project.id}-title`}>{project.name}</h3>
-                  </div>
-                  <span className="portfolio-project__arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </div>
-                <div className="portfolio-project__media">
-                  <div className="portfolio-project__media-copy">
-                    <span className="portfolio-project__status">
-                      {t(project.id === 'rtls' ? 'home.rtls.demo' : 'home.inUse')}
-                    </span>
-                    <p>{t(`home.${project.id}.visualTitle`)}</p>
-                    <span className="portfolio-project__visit">
-                      {t(project.id === 'rtls' ? 'home.rtls.visit' : 'home.visitProject')}{' '}
-                      <span aria-hidden="true">↗</span>
-                    </span>
-                  </div>
-                  <div className="portfolio-project__screens">
-                    <img
-                      className="portfolio-project__preview"
-                      src={
-                        project.id === 'menubox'
-                          ? '/projects/menubox-choose.webp'
-                          : `/projects/${project.id}.jpg`
-                      }
-                      alt=""
-                      width={project.id === 'menubox' ? 464 : 1440}
-                      height={project.id === 'menubox' ? 976 : 960}
-                      loading="lazy"
-                    />
-                    {project.id === 'menubox' && (
-                      <img
-                        className="portfolio-project__receipt"
-                        src="/projects/menubox-confirm.webp"
-                        alt=""
-                        width="464"
-                        height="976"
-                        loading="lazy"
-                      />
-                    )}
-                  </div>
-                </div>
-              </a>
-              <div className="portfolio-project__overview">
-                <p id={`${project.id}-summary`}>{t(`home.${project.id}.summary`)}</p>
-                <ul className="portfolio-tags" aria-label={t('home.technologiesTitle')}>
-                  {project.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-              </div>
-              <details className="portfolio-project__details">
-                <summary>{t('home.projectDetails', { project: project.name })}</summary>
-                <div className="portfolio-project__story">
-                  <div>
-                    <p className="portfolio-label">{t('home.challenge')}</p>
-                    <p className="portfolio-project__copy">{t(`home.${project.id}.challenge`)}</p>
-                  </div>
-                  <div>
-                    <p className="portfolio-label">
-                      {t(project.source ? 'home.contribution' : 'home.response')}
-                    </p>
-                    <p id={`${project.id}-response`} className="portfolio-project__copy">
-                      {t(`home.${project.id}.response`)}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="portfolio-label">
-                      {t(
-                        `home.${project.id}.${project.id === 'sanriogang' ? 'designLabel' : 'pipelineLabel'}`,
-                      )}
-                    </p>
-                    <p className="portfolio-project__copy">
-                      {t(
-                        `home.${project.id}.${project.id === 'sanriogang' ? 'design' : 'pipeline'}`,
-                      )}
-                    </p>
-                  </div>
-                  {project.source && (
-                    <div className="portfolio-project__result">
-                      <p className="portfolio-label">{t('home.result')}</p>
-                      <p className="portfolio-project__copy">{t(`home.${project.id}.result`)}</p>
-                    </div>
-                  )}
-                </div>
-              </details>
-              {project.source && (
-                <div className="portfolio-project__actions">
-                  {project.id === 'menubox' && (
-                    <button
-                      className="portfolio-button portfolio-button--secondary"
-                      type="button"
-                      aria-expanded={walkthroughOpen}
-                      aria-controls="menubox-walkthrough"
-                      onClick={() => setWalkthroughOpen(!walkthroughOpen)}
-                    >
-                      {t('home.menubox.walkthrough.toggle')}
-                      <span aria-hidden="true">{walkthroughOpen ? '↑' : '↓'}</span>
-                    </button>
-                  )}
-                  <a className="portfolio-project__source" href={project.source}>
-                    {t(project.id === 'rtls' ? 'home.rtls.source' : 'home.source', {
-                      project: project.name,
-                    })}{' '}
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              )}
-              {project.id === 'menubox' && (
-                <section
-                  id="menubox-walkthrough"
-                  className="portfolio-walkthrough"
-                  aria-labelledby="menubox-walkthrough-title"
-                  hidden={!walkthroughOpen}
-                >
-                  <div className="portfolio-walkthrough__heading">
-                    <h4 id="menubox-walkthrough-title">{t('home.menubox.walkthrough.title')}</h4>
-                    <p>{t('home.menubox.walkthrough.note')}</p>
-                  </div>
-                  <div className="portfolio-walkthrough__steps">
-                    {(['choose', 'review', 'confirm'] as const).map((step, stepIndex) => (
-                      <figure key={step}>
-                        <h5>
-                          <span aria-hidden="true">0{stepIndex + 1}</span>
-                          {t(`home.menubox.walkthrough.${step}.title`)}
-                        </h5>
-                        <a
-                          className="portfolio-walkthrough__image"
-                          href={`/projects/menubox-${step}.webp`}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={t('home.menubox.walkthrough.enlarge', {
-                            step: t(`home.menubox.walkthrough.${step}.title`),
-                          })}
-                        >
-                          <img
-                            src={`/projects/menubox-${step}.webp`}
-                            alt={t(`home.menubox.walkthrough.${step}.alt`)}
-                            width="464"
-                            height="976"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                          <span aria-hidden="true">{t('home.menubox.walkthrough.zoom')} ↗</span>
-                        </a>
-                        <figcaption>{t(`home.menubox.walkthrough.${step}.caption`)}</figcaption>
-                      </figure>
+                <a className="shot" href={project.url} tabIndex={-1} aria-hidden="true">
+                  <img
+                    src={`/projects/${project.id}.jpg`}
+                    alt=""
+                    width="1440"
+                    height="960"
+                    loading="lazy"
+                  />
+                </a>
+                <div>
+                  <h3 id={`${project.id}-title`}>
+                    <a href={project.url}>{project.name}</a>
+                  </h3>
+                  <p>{t(`home.projects.${project.id}`)}</p>
+                  <dl className="ticket mono">
+                    {project.facts.map((fact) => (
+                      <div key={fact.label}>
+                        <dt>{t(`home.projects.${fact.label}`)}</dt>
+                        <dd>
+                          {fact.href ? (
+                            <a href={fact.href}>{fact.value}</a>
+                          ) : fact.translate ? (
+                            t(`home.projects.${fact.value}`)
+                          ) : (
+                            fact.value
+                          )}
+                        </dd>
+                      </div>
                     ))}
-                  </div>
-                </section>
-              )}
-            </article>
-          ))}
+                  </dl>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="more" data-reveal>
+            <span>{t('home.projects.more')}</span>
+            <a href="https://github.com/chanuar">github.com/chanuar</a>
+          </p>
         </div>
       </section>
 
-      <section
-        id="experiencia"
-        className="portfolio-experience"
-        aria-labelledby="experience-title"
-        tabIndex={-1}
-      >
-        <h2 id="experience-title" className="portfolio-label">
-          {t('home.experience.title')}
-        </h2>
-        <div className="portfolio-experience__layout">
-          <div className="portfolio-experience__position">
-            <p className="portfolio-experience__dates">
-              <time dateTime="2025">2025</time> – {t('home.experience.present')}
-            </p>
-            <h3>Bitbox / IKEA</h3>
-            <p>Software Developer</p>
+      <section id="sobre-mi" aria-labelledby="about-title" tabIndex={-1}>
+        <div className="wrap about-layout">
+          <div data-reveal>
+            <h2 id="about-title">{t('home.about.title')}</h2>
+            <p>{t('home.about.introduction')}</p>
           </div>
-          <p className="portfolio-experience__intro">{t('home.experience.introduction')}</p>
-        </div>
-        <ul className="portfolio-experience__achievements">
-          {(['data', 'support', 'agents', 'quality', 'modernization', 'backend'] as const).map(
-            (achievement) => (
-              <li key={achievement}>
-                <h4>{t(`home.experience.${achievement}.title`)}</h4>
-                <p>{t(`home.experience.${achievement}.description`)}</p>
+          <div data-reveal>
+            <h3 id="background-title">{t('home.about.background')}</h3>
+            <ul className="ticket mono" aria-labelledby="background-title">
+              <li>
+                <span className="key">2025 —</span>
+                <span className="value">Software Developer · Bitbox / IKEA</span>
               </li>
-            ),
-          )}
-        </ul>
-      </section>
-
-      <section
-        id="tecnologias"
-        className="portfolio-technologies"
-        aria-labelledby="technologies-title"
-        tabIndex={-1}
-      >
-        <div className="portfolio-section-heading">
-          <div>
-            <p className="portfolio-label">{t('home.technologiesLabel')}</p>
-            <h2 id="technologies-title">{t('home.technologiesTitle')}</h2>
+              <li>
+                <span className="key">{t('home.about.ongoing')}</span>
+                <span className="value">{t('home.about.degree')}</span>
+              </li>
+              <li>
+                <span className="key">2023 — 2025</span>
+                <span className="value">{t('home.about.diploma')}</span>
+              </li>
+            </ul>
+            <h3 id="stack-title">{t('home.about.stack')}</h3>
+            <dl className="ticket mono">
+              {STACK.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label === 'ai' || label === 'data' ? t(`home.about.${label}`) : label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <p>{t('home.technologiesIntro')}</p>
         </div>
-        <ul className="portfolio-technologies__list" aria-label={t('home.technologiesList')}>
-          {TECHNOLOGIES.map(([name, icon]) => (
-            <li key={name}>
-              <img src={`/icons/${icon}`} alt="" width="28" height="28" loading="lazy" />
-              <span>{name}</span>
-            </li>
-          ))}
-        </ul>
       </section>
 
-      <section className="portfolio-education" aria-labelledby="education-title">
-        <h2 id="education-title" className="portfolio-label">
-          {t('home.education.title')}
-        </h2>
-        <ul>
-          <li>
-            <p className="portfolio-label">{t('home.education.current')}</p>
-            <h3>{t('home.education.degree')}</h3>
-            <p>UOC</p>
-            <p>{t('home.education.context')}</p>
-          </li>
-          <li>
-            <p className="portfolio-label">
-              <time dateTime="2023">2023</time>–<time dateTime="2025">2025</time>
-            </p>
-            <h3>{t('home.education.diploma')}</h3>
-            <p>CIFP Villa de Agüimes</p>
-          </li>
-        </ul>
+      <section id="contacto" className="contact" aria-labelledby="contact-title" tabIndex={-1}>
+        <div className="wrap">
+          <div className="postcard" data-reveal>
+            <div className="postcard-message">
+              <h2 id="contact-title">{t('home.contact.title')}</h2>
+              <p>{t('home.contact.introduction')}</p>
+              <ContactForm />
+            </div>
+            <address className="postcard-address">
+              <a className="mail" href="mailto:carlos@chanuar.com">
+                carlos@chanuar.com
+              </a>
+              <a href="https://www.linkedin.com/in/carlos-chanuar/" rel="me">
+                LinkedIn
+              </a>
+              <a href="https://github.com/chanuar" rel="me">
+                GitHub
+              </a>
+            </address>
+            <div className="stamp" aria-hidden="true">
+              <span>{t('home.contact.stamp')}</span>
+              <svg viewBox="0 0 60 40">
+                <path d="M2 34 L20 12 L28 22 L36 8 L58 34 Z" fill="currentColor" />
+              </svg>
+              <span>0,85 €</span>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
   );

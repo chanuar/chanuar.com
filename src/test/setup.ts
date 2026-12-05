@@ -1,13 +1,14 @@
 import { cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
-import { afterEach, beforeEach, vi } from 'vitest';
+import { afterEach, beforeEach } from 'vitest';
 import i18n from '../app/i18n';
 
 if (typeof window !== 'undefined') {
-  window.scrollTo = vi.fn();
+  window.scrollTo = () => {};
+  Element.prototype.scrollIntoView = () => {};
   window.matchMedia = (query) =>
     Object.assign(new EventTarget(), {
-      matches: query === '(prefers-reduced-motion: no-preference)',
+      matches: query === '(prefers-reduced-motion: reduce)',
       media: query,
       onchange: null,
     }) as MediaQueryList;

@@ -45,7 +45,8 @@ export function RouteEnvironment() {
     <>
       <title>{meta.title}</title>
       <meta name="description" content={meta.description} />
-      <meta name="theme-color" content="#131319" />
+      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6f9" />
+      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101219" />
       <meta property="og:title" content={meta.title} />
       <meta property="og:description" content={meta.description} />
       <meta property="og:type" content="website" />

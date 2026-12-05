@@ -47,17 +47,17 @@ export function ContactForm() {
 
   return (
     <form
-      className="portfolio-contact-form"
+      className="contact-form"
       onSubmit={(event) => void handleSubmit(event)}
       onChange={() => status !== 'sending' && setStatus('idle')}
       aria-busy={status === 'sending'}
       aria-describedby="contact-requirements"
     >
-      <p id="contact-requirements" className="portfolio-contact-form__hint">
+      <p id="contact-requirements" className="hint">
         {t('contactForm.requiredFields')}
       </p>
       <fieldset disabled={!isHydrated || !isConfigured || status === 'sending'}>
-        <div className="portfolio-contact-form__field">
+        <div className="field">
           <label htmlFor="contact-name">{t('contactForm.name')}</label>
           <input
             id="contact-name"
@@ -68,7 +68,7 @@ export function ContactForm() {
             required
           />
         </div>
-        <div className="portfolio-contact-form__field">
+        <div className="field">
           <label htmlFor="contact-email">{t('contactForm.email')}</label>
           <input
             id="contact-email"
@@ -79,7 +79,7 @@ export function ContactForm() {
             required
           />
         </div>
-        <div className="portfolio-contact-form__field portfolio-contact-form__field--message">
+        <div className="field">
           <label htmlFor="contact-message">{t('contactForm.message')}</label>
           <textarea
             id="contact-message"
@@ -90,41 +90,42 @@ export function ContactForm() {
             aria-describedby="contact-message-hint"
             required
           />
-          <p id="contact-message-hint" className="portfolio-contact-form__hint">
+          <p id="contact-message-hint" className="hint">
             {t('contactForm.messageHint', { min: MESSAGE_MIN_LENGTH, max: MESSAGE_MAX_LENGTH })}
           </p>
         </div>
-        <div className="portfolio-contact-form__privacy">
-          <details>
-            <summary>{t('contactForm.privacyDetails')}</summary>
-            <p>{t('contactForm.privacySummary')}</p>
-            <p>
-              {t('contactForm.privacyRights')}{' '}
-              <a href="mailto:carlos@chanuar.com">carlos@chanuar.com</a>.
-            </p>
-            <p>{t('contactForm.privacyStorage')}</p>
-            <p>
-              {t('contactForm.privacyProvider')}{' '}
-              <a href="https://www.emailjs.com/legal/privacy-policy/">
-                {t('contactForm.privacyProviderLink')}
-              </a>
-              .
-            </p>
-            <p>
-              {t('contactForm.privacyComplaint')}{' '}
-              <a href="https://www.aepd.es">{t('contactForm.privacyAuthority')}</a>.
-            </p>
-          </details>
-        </div>
-        <div className="portfolio-contact-form__actions">
-          <div className="portfolio-contact-form__feedback" aria-live="polite">
+        <details className="privacy">
+          <summary>{t('contactForm.privacyDetails')}</summary>
+          <p>{t('contactForm.privacySummary')}</p>
+          <p>
+            {t('contactForm.privacyRights')}{' '}
+            <a href="mailto:carlos@chanuar.com">carlos@chanuar.com</a>.
+          </p>
+          <p>{t('contactForm.privacyStorage')}</p>
+          <p>
+            {t('contactForm.privacyProvider')}{' '}
+            <a href="https://www.emailjs.com/legal/privacy-policy/">
+              {t('contactForm.privacyProviderLink')}
+            </a>
+            .
+          </p>
+          <p>
+            {t('contactForm.privacyComplaint')}{' '}
+            <a href="https://www.aepd.es">{t('contactForm.privacyAuthority')}</a>.
+          </p>
+        </details>
+        <div className="form-actions">
+          <div className="form-feedback" aria-live="polite">
             {(!isHydrated || !isConfigured) && <p>{t('contactForm.unavailable')}</p>}
             {status === 'success' && <p role="status">{t('contactForm.success')}</p>}
             {status === 'error' && <p role="alert">{t('contactForm.error')}</p>}
           </div>
-          <button type="submit" disabled={!isHydrated || !isConfigured || status === 'sending'}>
+          <button
+            className="button primary"
+            type="submit"
+            disabled={!isHydrated || !isConfigured || status === 'sending'}
+          >
             {status === 'sending' ? t('contactForm.sending') : t('contactForm.submit')}
-            <span aria-hidden="true">↗</span>
           </button>
         </div>
       </fieldset>

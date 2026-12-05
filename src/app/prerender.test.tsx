@@ -20,10 +20,15 @@ afterEach(() => {
 });
 
 it.each([
-  ['/', '/', 'es', 'Carlos Alberto Chanuar Martínez'],
-  ['/en', '/en', 'en', 'Carlos Alberto Chanuar Martínez'],
-  ['/404.html', '/unknown/deep/path', 'es', 'Esta página no existe.'],
-  ['/404.html', '/en/missing', 'es', 'Esta página no existe.'],
+  [
+    '/',
+    '/',
+    'es',
+    'Desarrollo aplicaciones de principio a fin, del backend en Java a la interfaz en React',
+  ],
+  ['/en', '/en', 'en', 'I build applications end to end, from Java backends to React interfaces'],
+  ['/404.html', '/unknown/deep/path', 'es', 'Esta página no existe'],
+  ['/404.html', '/en/missing', 'es', 'Esta página no existe'],
 ] as const)(
   'hydrates %s at %s without replacing its content',
   async (page, path, language, heading) => {
@@ -35,48 +40,36 @@ it.each([
     document.head.innerHTML = html.head.innerHTML;
     document.body.innerHTML = html.body.innerHTML;
     await i18n.changeLanguage(language);
+    const isHome = page !== '/404.html';
 
     const main = screen.getByRole('main');
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeVisible();
     expect(document.querySelectorAll('main#main-content')).toHaveLength(1);
-    expect(document.querySelector('fieldset')).toBeDisabled();
-    expect(document.querySelector('button[type="submit"]')).toBeDisabled();
-    expect(document.querySelector('a[href="mailto:carlos@chanuar.com"]')).toBeVisible();
     expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
-      page === '/404.html' ? 'noindex, nofollow' : undefined,
+      isHome ? undefined : 'noindex, nofollow',
     );
-    if (page !== '/404.html') {
-      expect(screen.getByRole('link', { name: 'Skinfolio' })).toHaveAttribute(
-        'href',
-        'https://skinfolio.chanuar.com',
-      );
-      expect(screen.getByRole('link', { name: 'MenuBox' })).toHaveAttribute(
-        'href',
-        'https://menubox.chanuar.com',
-      );
-      expect(screen.getByRole('link', { name: 'SanrioGang Archive' })).toHaveAttribute(
-        'href',
-        'https://sanriogangarchive.com',
-      );
-      const experience = screen.getByRole('region', {
-        name: language === 'en' ? 'Professional experience' : 'Experiencia profesional',
+    if (isHome) {
+      expect(document.querySelector('fieldset')).toBeDisabled();
+      expect(document.querySelector('button[type="submit"]')).toBeDisabled();
+      expect(document.querySelector('address a[href="mailto:carlos@chanuar.com"]')).toBeVisible();
+      for (const [name, href] of [
+        ['Skinfolio', 'https://skinfolio.chanuar.com'],
+        ['MenuBox', 'https://menubox.chanuar.com'],
+        ['SanrioGang Archive', 'https://sanriogangarchive.com'],
+        ['RTLS', 'https://github.com/chanuar/rtls-frontend'],
+      ]) {
+        expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+      }
+      const work = screen.getByRole('region', {
+        name: language === 'en' ? 'Work at Bitbox / IKEA' : 'Trabajo en Bitbox / IKEA',
       });
-      expect(experience).toHaveTextContent('Bitbox / IKEA');
-      expect(experience).toHaveTextContent(
-        language === 'en' ? '2025 – present' : '2025 – actualidad',
-      );
-      const education = screen.getByRole('region', {
-        name: language === 'en' ? 'Education' : 'Formación',
+      expect(work).toHaveTextContent('Software Developer');
+      const about = screen.getByRole('region', {
+        name: language === 'en' ? 'About' : 'Sobre mí',
       });
-      expect(education).toHaveTextContent('UOC');
-      expect(education).toHaveTextContent('CIFP Villa de Agüimes');
-      expect(education).toHaveTextContent('2023–2025');
-      expect(document.querySelectorAll('.portfolio-project__preview')).toHaveLength(4);
-      expect(
-        screen.getByRole('list', {
-          name: language === 'en' ? 'Technologies I use' : 'Tecnologías que utilizo',
-        }).children,
-      ).toHaveLength(18);
+      expect(about).toHaveTextContent('UOC');
+      expect(about).toHaveTextContent('CIFP Villa de Agüimes');
+      expect(document.querySelectorAll('.shot img')).toHaveLength(4);
     }
 
     const container = document.getElementById('root');
@@ -97,7 +90,7 @@ it.each([
     });
 
     expect(screen.getByRole('main')).toBe(main);
-    expect(document.querySelector('button[type="submit"]')).toBeEnabled();
+    if (isHome) expect(document.querySelector('button[type="submit"]')).toBeEnabled();
     expect(onRecoverableError).not.toHaveBeenCalled();
     expect(consoleError).not.toHaveBeenCalled();
 
