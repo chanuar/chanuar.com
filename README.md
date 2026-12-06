@@ -1,23 +1,19 @@
 # ![Carlos Chanuar · Full-stack developer](assets/readme/postcard.svg)
 
-I’m Carlos, a full-stack developer from the Canary Islands. At Bitbox / IKEA, I work on the systems behind everyday operations, from monthly statements to the interfaces people use to do their jobs. This portfolio is where I share that work alongside the things I build after hours.
+Hey! I'm Carlos, a full-stack developer from the Canary Islands. At Bitbox / IKEA, I work on the systems behind everyday operations, from monthly statements to the interfaces my colleagues use. After hours, I build things for my team, my hobbies and the people around me.
 
-**[Explore the portfolio in English →](https://chanuar.com/en)** · [Spanish edition](https://chanuar.com/)
+**[Explore the portfolio](https://chanuar.com/en)**
 
-## From my project desk
+## Some of my projects
 
-What’s everyone having for lunch? [MenuBox](https://github.com/chanuar/MenuBox) brings the menus and my team’s weekly orders into one place. Here’s its entry in the portfolio.
+- **[MenuBox](https://github.com/chanuar/MenuBox)** brings restaurant menus and my team’s weekly lunch orders into one place.
+- **[Skinfolio](https://github.com/chanuar/skinfolio)** keeps track of my League of Legends skins and chromas, including when I got them.
+- **[SanrioGang Archive](https://chanuar.com/en#sanriogang)** collects a band’s songs, photos and memories in a collage built around its logo.
+- **[RTLS](https://chanuar.com/en#rtls)** uses four UWB anchors to follow a tag across a pharmacy floor plan.
 
-<a href="https://chanuar.com/en#menubox">
-  <picture>
-    <source media="(max-width: 600px)" srcset="assets/readme/selected-work-mobile.webp">
-    <img src="assets/readme/selected-work.webp" alt="MenuBox project entry on the live portfolio, showing the ordering interface beside its stack and source link." width="100%">
-  </picture>
-</a>
+## What I'm working on
 
-- **[Skinfolio](https://github.com/chanuar/skinfolio)** tracks my League of Legends skins and chromas, down to when each one joined my collection.
-- **[SanrioGang Archive](https://chanuar.com/en#sanriogang)** brings a band’s songs, photos and memories together in a collage built around its logo.
-- **[RTLS](https://chanuar.com/en#rtls)** plots a tag’s route across a pharmacy floor plan using distances measured by four UWB anchors.
+I'm keeping a [data structures and algorithms notebook](https://github.com/chanuar/dsa) as I study Java and Python. My current entry is a visual walkthrough of the [Euclidean algorithm](https://github.com/chanuar/dsa/tree/main/01-math/euclidean-algorithm). It shows how taking remainders leads to the greatest common divisor. Next up is implementing it in both languages.
 
 ## Inside the portfolio
 
