@@ -22,7 +22,7 @@ What’s everyone having for lunch? [MenuBox](https://github.com/chanuar/MenuBox
 ## Inside the portfolio
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react,ts,vite,css,vitest&amp;theme=dark">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react%2Cts%2Cvite%2Ccss%2Cvitest&amp;theme=dark">
   <img src="https://skillicons.dev/icons?i=react,ts,vite,css,vitest&amp;theme=light" alt="React, TypeScript, Vite, CSS and Vitest" width="228" height="40">
 </picture>
 
