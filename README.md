@@ -1,47 +1,31 @@
-# chanuar.com 👋
+# ![Carlos Chanuar · Full-stack developer](assets/readme/postcard.svg)
 
-This is my portfolio, the place where I share what I build, how I approach software, and the kind of problems I enjoy solving.
+I’m Carlos, a full-stack developer from the Canary Islands. At Bitbox / IKEA, I work on the systems behind everyday operations, from monthly statements to the interfaces people use to do their jobs. This portfolio is where I share that work alongside the things I build after hours.
 
-I'm a full-stack developer who enjoys building different and interesting things, exploring new technologies n ideas and learning along the way. The website is available in Spanish and English.
+**[Explore the portfolio in English →](https://chanuar.com/en)** · [Spanish edition](https://chanuar.com/)
 
-## ✨ What's inside
+## From my project desk
 
-- A bit about me, what I'm working on, and my technical background.
-- Some of the products I've built, including their goals, architecture, and tech stack.
-- A contact form powered by EmailJS, with direct email as a fallback.
-- Canonical metadata, social previews, a sitemap, and structured data.
+What’s everyone having for lunch? [MenuBox](https://github.com/chanuar/MenuBox) brings the menus and my team’s weekly orders into one place. Here’s its entry in the portfolio.
 
-## 🚀 Projects
+<a href="https://chanuar.com/en#menubox">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/readme/selected-work-mobile.webp">
+    <img src="assets/readme/selected-work.webp" alt="MenuBox project entry on the live portfolio, showing the ordering interface beside its stack and source link." width="100%">
+  </picture>
+</a>
 
-| Project       | What is it?                                                              | Repository                                                |
-| ------------- | ------------------------------------------------------------------------ | --------------------------------------------------------- |
-| **Skinfolio** | A League of Legends cosmetic collection and progression dashboard.       | [chanuar/skinfolio](https://github.com/chanuar/skinfolio) |
-| **MenuBox**   | A weekly team-ordering application with public and administrative flows. | [chanuar/MenuBox](https://github.com/chanuar/MenuBox)     |
+- **[Skinfolio](https://github.com/chanuar/skinfolio)** tracks my League of Legends skins and chromas, down to when each one joined my collection.
+- **[SanrioGang Archive](https://chanuar.com/en#sanriogang)** brings a band’s songs, photos and memories together in a collage built around its logo.
+- **[RTLS](https://chanuar.com/en#rtls)** plots a tag’s route across a pharmacy floor plan using distances measured by four UWB anchors.
 
-Skinfolio and MenuBox now live in their own repositories and are developed and versioned independently.
+## Inside the portfolio
 
-This repository is just for **chanuar.com**.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react,ts,vite,css,vitest&amp;theme=dark">
+  <img src="https://skillicons.dev/icons?i=react,ts,vite,css,vitest&amp;theme=light" alt="React, TypeScript, Vite, CSS and Vitest" width="228" height="40">
+</picture>
 
-## 🛠️ Tech stack
+Both language editions ship as prerendered HTML. React Router handles navigation, i18next supplies the English and Spanish copy, and GSAP adds motion when the visitor’s preferences allow it. The postcard at the bottom of the site sends a message through EmailJS.
 
-- React 19
-- React Router 7
-- TypeScript
-- Vite
-- GSAP
-- i18next
-- EmailJS
-- Vitest
-- Testing Library
-- ESLint
-- Prettier
-- Husky
-- lint-staged
-
-## 📬 Say hi
-
-If you want to talk about a project, software, League of Legends, or just say hello:
-
-- [carlos@chanuar.com](mailto:carlos@chanuar.com)
-- [GitHub (@chanuar)](https://github.com/chanuar)
-- [LinkedIn (Carlos Chanuar Martínez)](https://www.linkedin.com/in/carlos-chanuar/)
+**Say hello** · [Email](mailto:carlos@chanuar.com) · [LinkedIn](https://www.linkedin.com/in/carlos-chanuar/) · [GitHub](https://github.com/chanuar)
