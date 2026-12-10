@@ -55,6 +55,33 @@ function scrubHarness() {
   });
 }
 
+function revealProjects() {
+  gsap.utils.toArray<HTMLElement>('.project').forEach((card) => {
+    const fromRight = card.classList.contains('is-right');
+    gsap
+      .timeline({
+        defaults: { ease: EASE },
+        scrollTrigger: { trigger: card, start: 'top 85%', once: true },
+      })
+      .from(card, { opacity: 0, x: fromRight ? 48 : -48, duration: 0.7 })
+      .fromTo(
+        card.querySelector('.shot'),
+        {
+          clipPath: fromRight
+            ? 'inset(0% 0% 0% 100% round 12px)'
+            : 'inset(0% 100% 0% 0% round 12px)',
+        },
+        { clipPath: 'inset(0% 0% 0% 0% round 12px)', duration: 0.8, ease: 'power3.inOut' },
+        0.1,
+      )
+      .from(
+        card.querySelectorAll('.project-body > *'),
+        { opacity: 0, y: 12, duration: 0.5, stagger: 0.06 },
+        0.3,
+      );
+  });
+}
+
 function scrubShots() {
   gsap.utils.toArray<HTMLImageElement>('.shot img').forEach((image) => {
     gsap.fromTo(
@@ -91,6 +118,7 @@ export function usePortfolioMotion(
             playEntrance(target);
             revealOnScroll();
             scrubHarness();
+            revealProjects();
             scrubShots();
           });
         });
