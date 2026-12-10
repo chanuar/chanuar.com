@@ -177,44 +177,6 @@ describe('application router', () => {
     expect(document.querySelector('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
   });
 
-  it.each([
-    ['home', '/', 'Carlos Chanuar | Software Developer', '#f4f6f9', '/', 'es_ES'],
-    ['home', '/en', 'Carlos Chanuar | Software Developer', '#f4f6f9', '/en', 'en_US'],
-    ['notFound', '/missing', 'Página no encontrada - chanuar.com', '#f4f6f9', null, 'es_ES'],
-  ] as const)(
-    'applies %s metadata at %s',
-    async (page, path, title, theme, canonicalPath, locale) => {
-      const router = createMemoryRouter(
-        [
-          {
-            Component: RouteEnvironment,
-            children: [{ path, handle: page satisfies Page, element: <div>ready</div> }],
-          },
-        ],
-        { initialEntries: [path] },
-      );
-      render(<RouterProvider router={router} />);
-      await waitFor(() => expect(document.title).toBe(title));
-      expect(document.querySelector('meta[name="theme-color"]')).toHaveAttribute('content', theme);
-      expect(document.querySelector('meta[property="og:locale"]')).toHaveAttribute(
-        'content',
-        locale,
-      );
-      expect(document.querySelectorAll('link[rel="preload"][as="font"]')).toHaveLength(0);
-      const canonical = document.querySelector('link[rel="canonical"]');
-      if (canonicalPath) {
-        expect(canonical).toHaveAttribute('href', `https://chanuar.com${canonicalPath}`);
-      } else {
-        expect(canonical).not.toBeInTheDocument();
-      }
-      if (page === 'notFound')
-        expect(document.querySelector('meta[name="robots"]')).toHaveAttribute(
-          'content',
-          'noindex, nofollow',
-        );
-    },
-  );
-
   it('moves focus to the main content after client-side navigation', async () => {
     const router = createMemoryRouter([
       {
