@@ -549,7 +549,7 @@ header.site .wrap {
   height: 100%;
   overflow: hidden;
   border-radius: 6px;
-  background: #0a1020 url('/projects/skinfolio.jpg') 12% 30% / 520% auto no-repeat;
+  background: #0a1020 url('/projects/skinfolio-card.jpg') 12% 30% / 520% auto no-repeat;
 }
 
 .card-face span {
