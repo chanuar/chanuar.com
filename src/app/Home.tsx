@@ -371,7 +371,7 @@ export function Home() {
             <h3 id="background-title">{t('home.about.background')}</h3>
             <ul className="ticket mono" aria-labelledby="background-title">
               <li>
-                <span className="key">2025 —</span>
+                <span className="key">2025 – {t('home.about.present')}</span>
                 <span className="value">Software Developer · Bitbox / IKEA</span>
               </li>
               <li>
@@ -379,7 +379,7 @@ export function Home() {
                 <span className="value">{t('home.about.degree')}</span>
               </li>
               <li>
-                <span className="key">2023 — 2025</span>
+                <span className="key">2023 – 2025</span>
                 <span className="value">{t('home.about.diploma')}</span>
               </li>
             </ul>
