@@ -803,46 +803,54 @@ h2 {
   font-weight: 500;
 }
 
+#proyectos {
+  overflow-x: clip;
+}
+
 .projects {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 64px 32px;
+  gap: 40px;
 }
 
 .project {
   display: grid;
-  gap: 20px;
-  align-content: start;
-}
-
-.project.featured {
-  grid-column: 1 / -1;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 48px;
+  gap: 40px;
   align-items: center;
+  width: calc(100% * 10 / 12);
+  padding: 16px;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    var(--shadow-object);
 }
 
-.project.featured.reverse {
+.project.is-right {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  justify-self: end;
 }
 
-.project.featured.reverse .shot {
+.project.is-right .shot {
   order: 2;
 }
 
-.project.wide {
-  grid-column: span 7;
+.project-body {
+  padding-block: 12px;
 }
 
-.project.narrow {
-  grid-column: span 5;
+.project-index {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
 }
 
 .shot {
   display: block;
   overflow: hidden;
   aspect-ratio: 3 / 2;
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--raised);
   box-shadow: inset 0 0 0 1px var(--line);
 }
@@ -1134,13 +1142,22 @@ footer.site .wrap {
   .work-layout,
   .ai-layout,
   .about-layout,
-  .project.featured,
-  .project.featured.reverse {
+  .project,
+  .project.is-right {
     grid-template-columns: 1fr;
   }
 
-  .project.featured.reverse .shot {
+  .project {
+    width: 100%;
+    gap: 20px;
+  }
+
+  .project.is-right .shot {
     order: 0;
+  }
+
+  .project-body {
+    padding: 0 8px 8px;
   }
 
   .hero {
@@ -1150,11 +1167,6 @@ footer.site .wrap {
 
   .desk {
     width: min(640px, 100%);
-  }
-
-  .project.wide,
-  .project.narrow {
-    grid-column: 1 / -1;
   }
 }
 

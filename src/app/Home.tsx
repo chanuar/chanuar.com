@@ -14,7 +14,6 @@ type Project = {
   id: 'menubox' | 'rtls' | 'sanriogang' | 'skinfolio';
   name: string;
   url: string;
-  layout: 'featured' | 'featured reverse' | 'wide' | 'narrow';
   facts: Fact[];
 };
 
@@ -38,7 +37,6 @@ const PROJECTS: Project[] = [
     id: 'menubox',
     name: 'MenuBox',
     url: 'https://menubox.chanuar.com',
-    layout: 'featured',
     facts: [
       { label: 'stack', value: 'React · Python · Supabase' },
       { label: 'scraping', value: 'Playwright' },
@@ -49,7 +47,6 @@ const PROJECTS: Project[] = [
     id: 'rtls',
     name: 'RTLS',
     url: 'https://github.com/chanuar/rtls-frontend',
-    layout: 'wide',
     facts: [
       { label: 'stack', value: 'Python · FastAPI · React' },
       { label: 'transport', value: 'MQTT · WebSocket' },
@@ -60,7 +57,6 @@ const PROJECTS: Project[] = [
     id: 'sanriogang',
     name: 'SanrioGang Archive',
     url: 'https://sanriogangarchive.com',
-    layout: 'narrow',
     facts: [
       { label: 'stack', value: 'Astro · TypeScript' },
       { label: 'contribution', value: 'designAndDevelopment', translate: true },
@@ -70,7 +66,6 @@ const PROJECTS: Project[] = [
     id: 'skinfolio',
     name: 'Skinfolio',
     url: 'https://skinfolio.chanuar.com',
-    layout: 'featured reverse',
     facts: [
       { label: 'stack', value: 'React · Node.js · Supabase' },
       { label: 'data', value: 'CommunityDragon' },
@@ -311,14 +306,13 @@ export function Home() {
             <p>{t('home.projects.introduction')}</p>
           </div>
           <div className="projects">
-            {PROJECTS.map((project) => (
+            {PROJECTS.map((project, index) => (
               <article
                 key={project.id}
                 id={project.id}
-                className={`project ${project.layout}`}
+                className={index % 2 === 0 ? 'project' : 'project is-right'}
                 aria-labelledby={`${project.id}-title`}
                 tabIndex={-1}
-                data-reveal
               >
                 <a className="shot" href={project.url} tabIndex={-1} aria-hidden="true">
                   <img
@@ -329,7 +323,11 @@ export function Home() {
                     loading="lazy"
                   />
                 </a>
-                <div>
+                <div className="project-body">
+                  <p className="project-index mono" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')} /{' '}
+                    {String(PROJECTS.length).padStart(2, '0')}
+                  </p>
                   <h3 id={`${project.id}-title`}>
                     <a href={project.url}>{project.name}</a>
                   </h3>
