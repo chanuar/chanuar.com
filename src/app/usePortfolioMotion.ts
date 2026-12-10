@@ -61,7 +61,7 @@ function revealProjects() {
     gsap
       .timeline({
         defaults: { ease: EASE },
-        scrollTrigger: { trigger: card, start: 'top 85%', once: true },
+        scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' },
       })
       .from(card, { opacity: 0, x: fromRight ? 48 : -48, duration: 0.7 })
       .fromTo(
