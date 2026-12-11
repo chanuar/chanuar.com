@@ -4,6 +4,8 @@ Hey! I'm Carlos, a full-stack developer from the Canary Islands. At Bitbox / IKE
 
 **[Explore the portfolio](https://chanuar.com/en)**
 
+[![The portfolio desk with a SanrioGang sleeve, a MenuBox receipt, an RTLS floor plan and a Skinfolio card](assets/readme/desk.webp)](https://chanuar.com/en)
+
 ## Some of my projects
 
 - **[MenuBox](https://github.com/chanuar/MenuBox)** brings restaurant menus and my team’s weekly lunch orders into one place.
