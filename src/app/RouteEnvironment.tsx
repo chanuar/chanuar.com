@@ -12,7 +12,7 @@ export function RouteEnvironment() {
   const language = name === 'home' && location.pathname === '/en' ? 'en' : 'es';
   const meta = {
     home: {
-      title: 'Carlos Chanuar | Software Developer',
+      title: `Carlos Chanuar | ${t('home.role', { lng: language })}`,
       description: t('metadata.homeDescription', { lng: language }),
       image: '/portfolio-og.png',
     },
@@ -71,9 +71,11 @@ export function RouteEnvironment() {
             {JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'ProfilePage',
+              inLanguage: language,
               url: pageUrl,
               mainEntity: {
                 '@type': 'Person',
+                '@id': 'https://chanuar.com/#person',
                 name: 'Carlos Alberto Chanuar Martínez',
                 alternateName: '@chanuar',
                 url: 'https://chanuar.com/',

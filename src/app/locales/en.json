@@ -101,7 +101,7 @@
       "menubox": "My team’s weekly food order. A Python scraper validates and publishes menus and opening hours from 14 restaurants.",
       "rtls": "Where is a tag inside a pharmacy? Four UWB anchors measure distances and the floor plan shows its position and route.",
       "sanriogang": "A band’s songs, photos and memories, in a collage built around their logo.",
-      "skinfolio": "My League of Legends collection synced from the game client: skins, chromas, offers and acquisition history.",
+      "skinfolio": "I sync my League of Legends collection with the game client. Browse my skins and chromas by champion and see the latest additions.",
       "more": "More on GitHub, including my browser extensions and this site’s source"
     },
     "about": {
@@ -154,7 +154,7 @@
     "action": "Back to portfolio"
   },
   "metadata": {
-    "homeDescription": "Portfolio of Carlos Alberto Chanuar Martínez, full-stack developer at Bitbox / IKEA. Experience in applications, data and AI, personal projects and education.",
+    "homeDescription": "Carlos Chanuar, full-stack developer at Bitbox / IKEA. See how I build applications with Java and React and explore my projects, including Skinfolio and MenuBox.",
     "notFoundTitle": "Page not found - chanuar.com",
     "notFoundDescription": "The page you are looking for does not exist."
   }

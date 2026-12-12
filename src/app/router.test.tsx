@@ -91,6 +91,7 @@ describe('application router', () => {
         await user.click(screen.getByRole('link', { name: label }));
 
         expect(document.documentElement).toHaveAttribute('lang', language);
+        expect(document.title).toBe(`Carlos Chanuar | ${jobTitle}`);
         expect(document.querySelectorAll('title')).toHaveLength(1);
         expect(document.querySelectorAll('meta[name="description"]')).toHaveLength(1);
         expect(document.querySelectorAll('meta[property="og:locale"]')).toHaveLength(1);
@@ -110,7 +111,8 @@ describe('application router', () => {
         expect(JSON.parse(schemas[0]?.textContent ?? '')).toMatchObject({
           '@type': 'ProfilePage',
           url: `https://chanuar.com${target}`,
-          mainEntity: { '@type': 'Person', jobTitle },
+          inLanguage: language,
+          mainEntity: { '@type': 'Person', '@id': 'https://chanuar.com/#person', jobTitle },
         });
       }
 

@@ -27,7 +27,7 @@ describe('route entry metadata', () => {
 
   it('ships portfolio metadata at the root', () => {
     const html = readEntry('index.html');
-    expect(html).toContain('<title>Carlos Chanuar | Software Developer</title>');
+    expect(html).toContain('<title>Carlos Chanuar | Desarrollador full stack</title>');
     expect(html).toContain('<body class="portfolio-page">');
     expect(html).toContain('<link rel="canonical" href="https://chanuar.com/" />');
     expect(html).toContain('hreflang="en" href="https://chanuar.com/en"');
@@ -48,7 +48,7 @@ describe('route entry metadata', () => {
   it('ships English metadata for the English URL', () => {
     const html = readEntry('en.html');
     expect(html).toContain('<html lang="en">');
-    expect(html).toContain('<title>Carlos Chanuar | Software Developer</title>');
+    expect(html).toContain('<title>Carlos Chanuar | Full-stack developer</title>');
     expect(html).toContain('<link rel="canonical" href="https://chanuar.com/en" />');
     expect(html).toContain('property="og:locale" content="en_US"');
     expect(html).toContain('hreflang="es" href="https://chanuar.com/"');
