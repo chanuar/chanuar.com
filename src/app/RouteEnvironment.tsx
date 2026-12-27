@@ -14,7 +14,7 @@ export function RouteEnvironment() {
     home: {
       title: `Carlos Chanuar | ${t('home.role', { lng: language })}`,
       description: t('metadata.homeDescription', { lng: language }),
-      image: '/portfolio-og.png',
+      image: '/portfolio-og.jpg',
     },
     notFound: {
       title: t('metadata.notFoundTitle', { lng: language }),
@@ -54,8 +54,9 @@ export function RouteEnvironment() {
       <meta property="og:site_name" content="chanuar.com" />
       {canonicalPath && <meta property="og:url" content={pageUrl} />}
       <meta property="og:image" content={image} />
-      <meta property="og:image:width" content={name === 'notFound' ? '64' : '1536'} />
-      <meta property="og:image:height" content={name === 'notFound' ? '64' : '1024'} />
+      <meta property="og:image:width" content={name === 'notFound' ? '64' : '1200'} />
+      <meta property="og:image:height" content={name === 'notFound' ? '64' : '630'} />
+      {name === 'home' && <meta property="og:image:alt" content="Carlos Chanuar, chanuar.com" />}
       <meta name="twitter:card" content={name === 'notFound' ? 'summary' : 'summary_large_image'} />
       <meta name="twitter:title" content={meta.title} />
       <meta name="twitter:description" content={meta.description} />
@@ -73,14 +74,33 @@ export function RouteEnvironment() {
               '@type': 'ProfilePage',
               inLanguage: language,
               url: pageUrl,
+              isPartOf: {
+                '@type': 'WebSite',
+                '@id': 'https://chanuar.com/#website',
+                name: 'Carlos Chanuar',
+                url: 'https://chanuar.com/',
+              },
               mainEntity: {
                 '@type': 'Person',
                 '@id': 'https://chanuar.com/#person',
                 name: 'Carlos Alberto Chanuar Martínez',
-                alternateName: '@chanuar',
+                alternateName: ['Carlos Chanuar', '@chanuar'],
                 url: 'https://chanuar.com/',
                 jobTitle: t('home.role', { lng: language }),
                 email: 'carlos@chanuar.com',
+                worksFor: { '@type': 'Organization', name: 'Bitbox' },
+                alumniOf: { '@type': 'EducationalOrganization', name: 'CIFP Villa de Agüimes' },
+                knowsAbout: [
+                  'Java',
+                  'Spring Boot',
+                  'React',
+                  'Next.js',
+                  'TypeScript',
+                  'Python',
+                  'Rust',
+                  'PostgreSQL',
+                  'AI agents',
+                ],
                 sameAs: [
                   'https://github.com/chanuar',
                   'https://www.linkedin.com/in/carlos-chanuar/',

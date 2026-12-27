@@ -20,13 +20,8 @@ afterEach(() => {
 });
 
 it.each([
-  [
-    '/',
-    '/',
-    'es',
-    'Desarrollo aplicaciones de principio a fin, del backend en Java a la interfaz en React',
-  ],
-  ['/en', '/en', 'en', 'I build applications end to end, from Java backends to React interfaces'],
+  ['/', '/', 'es', 'Desarrollo software de principio a fin'],
+  ['/en', '/en', 'en', 'I build software from end to end'],
   ['/404.html', '/unknown/deep/path', 'es', 'Esta página no existe'],
   ['/404.html', '/en/missing', 'es', 'Esta página no existe'],
 ] as const)(
@@ -52,13 +47,14 @@ it.each([
       expect(document.querySelector('fieldset')).toBeDisabled();
       expect(document.querySelector('button[type="submit"]')).toBeDisabled();
       expect(document.querySelector('address a[href="mailto:carlos@chanuar.com"]')).toBeVisible();
-      for (const [name, href] of [
-        ['Skinfolio', 'https://skinfolio.chanuar.com'],
-        ['MenuBox', 'https://menubox.chanuar.com'],
-        ['SanrioGang Archive', 'https://sanriogangarchive.com'],
-        ['RTLS', 'https://github.com/chanuar/rtls-frontend'],
+      for (const href of [
+        'https://github.com/chanuar/refined-windows',
+        'https://github.com/chanuar/rtls-frontend',
+        'https://menubox.chanuar.com',
+        'https://sanriogangarchive.com',
+        'https://skinfolio.chanuar.com',
       ]) {
-        expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+        expect(document.querySelectorAll(`.project a[href="${href}"]`)).toHaveLength(1);
       }
       const work = screen.getByRole('region', {
         name: language === 'en' ? 'Work at Bitbox / IKEA' : 'Trabajo en Bitbox / IKEA',
@@ -69,7 +65,7 @@ it.each([
       });
       expect(about).toHaveTextContent('UOC');
       expect(about).toHaveTextContent('CIFP Villa de Agüimes');
-      expect(document.querySelectorAll('.shot img')).toHaveLength(4);
+      expect(document.querySelectorAll('.project img:not([alt=""])')).toHaveLength(3);
     }
 
     const container = document.getElementById('root');

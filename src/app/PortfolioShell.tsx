@@ -4,10 +4,11 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
-import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/mona-sans/wdth.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './portfolio.css';
+import { setMotionPaused, useMotionPaused } from './browser';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -18,6 +19,9 @@ const SECTIONS = [
   ['sobre-mi', 'about'],
   ['contacto', 'contact'],
 ] as const;
+
+const HEADER_LIFT_OFF = 24;
+const SCROLL_JITTER = 6;
 
 function scrollToAnchor(hash: string, animate: boolean) {
   const target = hash ? document.getElementById(hash.slice(1)) : null;
@@ -36,11 +40,17 @@ export function PortfolioShell() {
   const previousHash = useRef(location.hash);
   const menuButton = useRef<HTMLButtonElement>(null);
   const progress = useRef<HTMLDivElement>(null);
+  const isMotionPaused = useMotionPaused();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isReadingDown, setIsReadingDown] = useState(false);
   const homePath = location.pathname === '/en' ? '/en' : '/';
 
   function handleAnchorClick(event: MouseEvent<HTMLElement>) {
     const anchor = event.target instanceof Element ? event.target.closest('a') : null;
+    if (anchor?.matches('.brand') && anchor.pathname === location.pathname && !location.hash) {
+      window.scrollTo({ top: 0 });
+    }
     if (
       !(anchor instanceof HTMLAnchorElement) ||
       anchor.closest('.lang-switch') ||
@@ -84,6 +94,25 @@ export function PortfolioShell() {
     return () => document.removeEventListener('keydown', closeOnEscape);
   }, [menuOpen]);
 
+  useEffect(() => {
+    let last = window.scrollY;
+    function trackScroll() {
+      const { scrollY } = window;
+      setIsScrolled(scrollY > HEADER_LIFT_OFF);
+      if (Math.abs(scrollY - last) < SCROLL_JITTER) return;
+      setIsReadingDown(scrollY > last && scrollY > HEADER_LIFT_OFF);
+      last = scrollY;
+    }
+    window.addEventListener('scroll', trackScroll, { passive: true });
+    return () => window.removeEventListener('scroll', trackScroll);
+  }, []);
+
+  const headerState = [
+    'site',
+    (isScrolled || menuOpen) && 'is-solid',
+    isReadingDown && !menuOpen && 'is-away',
+  ].filter(Boolean);
+
   useGSAP(() => {
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       gsap.to(progress.current, {
@@ -99,14 +128,27 @@ export function PortfolioShell() {
       <a className="skip" href="#main-content" onClick={handleAnchorClick}>
         {t('shell.skip')}
       </a>
-      <header className="site" onClick={handleAnchorClick}>
+      <header
+        className={headerState.join(' ')}
+        onClick={handleAnchorClick}
+        onBlur={({ currentTarget, relatedTarget }) => {
+          if (relatedTarget && !currentTarget.contains(relatedTarget)) setMenuOpen(false);
+        }}
+      >
         <div className="wrap">
-          <NavLink className="brand" to={homePath} end aria-label={t('shell.home')}>
-            <span className="brand-mark" aria-hidden="true">
-              C
-            </span>
-            chanuar
+          <NavLink className="brand" to={homePath} end>
+            Carlos Chanuar
           </NavLink>
+          <button
+            ref={menuButton}
+            className="menu-button"
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="site-nav"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {t('shell.menu')}
+          </button>
           <nav
             id="site-nav"
             className={menuOpen ? 'site-nav is-open' : 'site-nav'}
@@ -119,6 +161,16 @@ export function PortfolioShell() {
                 </li>
               ))}
             </ul>
+            <button
+              type="button"
+              className="motion-button"
+              onClick={() => setMotionPaused(!isMotionPaused)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={isMotionPaused ? 'M8 5l11 7-11 7z' : 'M8 5v14M16 5v14'} />
+              </svg>
+              <span>{t(isMotionPaused ? 'shell.play' : 'shell.pause')}</span>
+            </button>
           </nav>
           <nav className="lang-switch" aria-label={t('language')}>
             <NavLink
@@ -140,19 +192,9 @@ export function PortfolioShell() {
               EN
             </NavLink>
           </nav>
-          <button
-            ref={menuButton}
-            className="menu-button"
-            type="button"
-            aria-expanded={menuOpen}
-            aria-controls="site-nav"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {t('shell.menu')}
-          </button>
         </div>
-        <div ref={progress} className="progress" aria-hidden="true" />
       </header>
+      <div ref={progress} className="progress" aria-hidden="true" />
       <div className="portfolio-shell" onClick={handleAnchorClick}>
         <Outlet />
         <footer className="site">

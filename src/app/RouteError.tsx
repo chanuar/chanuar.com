@@ -16,7 +16,7 @@ export function RouteError() {
         {t('shell.skip')}
       </a>
       <main id="main-content" className="wrap not-found" tabIndex={-1}>
-        <p className="mono">500</p>
+        <p className="code">500</p>
         <h1>{t('routeError.title')}</h1>
         <p>{t('routeError.description')}</p>
         <Link className="button primary" to="/">

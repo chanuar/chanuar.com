@@ -31,7 +31,7 @@ describe('route entry metadata', () => {
     expect(html).toContain('<body class="portfolio-page">');
     expect(html).toContain('<link rel="canonical" href="https://chanuar.com/" />');
     expect(html).toContain('hreflang="en" href="https://chanuar.com/en"');
-    expect(html).toContain('property="og:image" content="https://chanuar.com/portfolio-og.png"');
+    expect(html).toContain('property="og:image" content="https://chanuar.com/portfolio-og.jpg"');
     expect(html).not.toContain('<title>Skinfolio');
 
     const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
@@ -40,7 +40,7 @@ describe('route entry metadata', () => {
       mainEntity: {
         '@type': 'Person',
         name: 'Carlos Alberto Chanuar Martínez',
-        alternateName: '@chanuar',
+        alternateName: ['Carlos Chanuar', '@chanuar'],
       },
     });
   });

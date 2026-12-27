@@ -6,7 +6,7 @@ export function NotFound() {
 
   return (
     <main id="main-content" className="wrap not-found" tabIndex={-1}>
-      <p className="mono">404</p>
+      <p className="code">404</p>
       <h1>{t('notFound.title')}</h1>
       <p>{t('notFound.description')}</p>
       <Link className="button primary" to="/">

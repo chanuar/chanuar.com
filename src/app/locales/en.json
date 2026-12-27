@@ -2,7 +2,6 @@
   "language": "Language",
   "shell": {
     "skip": "Skip to content",
-    "home": "chanuar.com, home",
     "navigation": "Main navigation",
     "menu": "Menu",
     "work": "Work",
@@ -10,26 +9,35 @@
     "projects": "Projects",
     "about": "About",
     "contact": "Contact",
-    "place": "Canary Islands"
+    "place": "Canary Islands",
+    "pause": "Pause animations",
+    "play": "Resume animations"
   },
   "home": {
     "role": "Full-stack developer",
     "hero": {
-      "byline": "Carlos Chanuar · Canary Islands",
-      "title": "I build applications end to end, from Java backends to React interfaces",
-      "lede": "Full-stack developer at Bitbox / IKEA, working on modernizing production systems and integrating AI agents into development.",
+      "title": "I build software from end to end",
+      "lede": "I’m Carlos Chanuar, a full-stack developer at Bitbox / IKEA. I modernize production systems, from Java backends to React interfaces, and integrate AI agents into development.",
       "work": "See my work",
-      "contact": "Get in touch"
+      "contact": "Get in touch",
+      "light": "Light on the desk",
+      "now": "Canary Islands time"
     },
     "desk": {
       "label": "Projects on the desk",
-      "caption": "Personal projects: SanrioGang Archive, MenuBox, RTLS and Skinfolio",
       "sanriogang": "SanrioGang Archive, a band’s archive",
       "menubox": "MenuBox, team food orders",
       "rtls": "RTLS, indoor positioning with UWB",
       "skinfolio": "Skinfolio, my League of Legends collection",
       "order": "ORDER",
-      "fries": "Fries"
+      "fries": "Fries",
+      "refined-windows": "Refined Windows, a taskbar written in Rust",
+      "zones": {
+        "front": "Front of shop",
+        "back": "Back room",
+        "office": "Office",
+        "storage": "Storage"
+      }
     },
     "work": {
       "title": "Work at Bitbox / IKEA",
@@ -51,7 +59,10 @@
       "quality": {
         "title": "Tests and quality gates in CI/CD",
         "description": "Regression tests and CI/CD with quality gates: if tests or formatting fail, it doesn’t merge."
-      }
+      },
+      "figure": "Animated diagram that follows the four cases",
+      "tests": "Tests",
+      "format": "Format"
     },
     "ai": {
       "title": "Agents that work the way the team does",
@@ -83,26 +94,42 @@
       },
       "repositories": {
         "title": "My repositories, ready for agents",
-        "description": "Each one ships an <code>AGENTS.md</code> and versioned skills, so the agent follows my rules for tests, accessibility and commits.",
+        "description": "Each one ships an <code>AGENTS.md</code>, so the agent follows my rules for tests, accessibility and commits.",
         "link": "See this site’s AGENTS.md"
-      }
+      },
+      "readBy": "What the agent reads in this repository",
+      "human": "This step is not in the file. A person does it.",
+      "clusters": "Tickets grouping by similarity"
     },
     "projects": {
       "title": "Personal projects",
-      "introduction": "Applications I have designed and built outside work. All of them are in use.",
+      "introduction": "Applications I designed and built outside work.",
       "stack": "Stack",
       "source": "Source",
       "scraping": "Scraping",
-      "transport": "Transport",
       "engine": "Engine",
       "data": "Data",
       "contribution": "Role",
       "designAndDevelopment": "Design and development",
-      "menubox": "My team’s weekly food order. A Python scraper validates and publishes menus and opening hours from 14 restaurants.",
+      "menubox": "My team’s weekly food order. A Python scraper validates and publishes menus and opening hours from 15 restaurants.",
       "rtls": "Where is a tag inside a pharmacy? Four UWB anchors measure distances and the floor plan shows its position and route.",
       "sanriogang": "A band’s songs, photos and memories, in a collage built around their logo.",
       "skinfolio": "I sync my League of Legends collection with the game client. Browse my skins and chromas by champion and see the latest additions.",
-      "more": "More on GitHub, including my browser extensions and this site’s source"
+      "more": "More on GitHub, including my browser extensions and this site’s source",
+      "transport": "Transport",
+      "visit": "Open {{name}}",
+      "onGitHub": "{{name}} on GitHub",
+      "memory": "Idle memory",
+      "memoryValue": "Under 30 MB",
+      "accessibility": "Accessibility",
+      "accessibilityValue": "Narrator · Keyboard · Contrast themes",
+      "license": "License",
+      "refined-windows": "My own taskbar for Windows 11, native and without a WebView. It shows GitHub activity, Codex and Claude usage limits, system load and music, and brings apps, notifications, sound and connections together.",
+      "alt": {
+        "menubox": "The MenuBox restaurants page with the team’s menus",
+        "rtls": "The RTLS pharmacy floor plan with a tag’s route and its heatmap",
+        "sanriogang": "The SanrioGang Archive home page with its pink logo and band photos"
+      }
     },
     "about": {
       "title": "About",
@@ -119,7 +146,20 @@
     "contact": {
       "title": "A postcard from the Canaries",
       "introduction": "For projects, opportunities or any question, write to me here or by email.",
-      "stamp": "SPAIN"
+      "stamp": "SPAIN",
+      "canaryTime": "Time in the Canaries:"
+    },
+    "taskbar": {
+      "note": "Recreated in HTML with sample data. Try the volume and the clock.",
+      "volume": "Volume",
+      "calendar": "Calendar"
+    },
+    "rtls": {
+      "hint": "Drag the tag, press another point on the plan, or move it with the arrow keys. It is simulated in your browser, with noise added to every distance.",
+      "tag": "Tag T0",
+      "anchor": "Anchor",
+      "estimate": "Computed position",
+      "error": "Difference"
     }
   },
   "contactForm": {
@@ -140,7 +180,10 @@
     "success": "Message sent. I'll get back to you soon.",
     "error": "The message could not be sent. Try again or use email.",
     "sending": "Sending…",
-    "submit": "Send message"
+    "submit": "Send message",
+    "missing": "Fill in this field.",
+    "invalidEmail": "Enter a valid email, such as name@domain.com.",
+    "tooShort": "Write at least {{min}} characters."
   },
   "notFound": {
     "title": "This page does not exist",
@@ -154,7 +197,7 @@
     "action": "Back to portfolio"
   },
   "metadata": {
-    "homeDescription": "Carlos Chanuar, full-stack developer at Bitbox / IKEA. See how I build applications with Java and React and explore my projects, including Skinfolio and MenuBox.",
+    "homeDescription": "Carlos Chanuar, full-stack developer at Bitbox / IKEA: Java, Spring, React, Next.js and AI agents. Personal projects include Refined Windows, RTLS and MenuBox.",
     "notFoundTitle": "Page not found - chanuar.com",
     "notFoundDescription": "The page you are looking for does not exist."
   }

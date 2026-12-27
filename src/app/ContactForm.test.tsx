@@ -80,6 +80,36 @@ describe('ContactForm', () => {
     expect(screen.getByLabelText('Nombre')).toHaveValue('');
   });
 
+  it('explains every invalid field and focuses the first one', async () => {
+    const user = userEvent.setup();
+    render(<ContactForm />);
+    await user.type(screen.getByLabelText('Email'), 'carlos');
+    await user.click(screen.getByRole('button', { name: 'Enviar mensaje' }));
+
+    expect(sendForm).not.toHaveBeenCalled();
+    expect(screen.getByLabelText('Nombre')).toHaveFocus();
+    expect(screen.getByLabelText('Nombre')).toHaveAccessibleDescription('Rellena este campo.');
+    expect(screen.getByLabelText('Email')).toHaveAccessibleDescription(/email válido/);
+    expect(screen.getByLabelText('Mensaje')).toHaveAccessibleDescription(
+      'Entre 10 y 2000 caracteres. Rellena este campo.',
+    );
+
+    await user.type(screen.getByLabelText('Nombre'), 'Carlos');
+    expect(screen.getByLabelText('Nombre')).not.toHaveAttribute('aria-invalid');
+  });
+
+  it('keeps the focus while sending and sends once', async () => {
+    sendForm.mockReturnValue(new Promise(() => {}));
+    render(<ContactForm />);
+    const user = await completeForm();
+    await user.click(screen.getByRole('button', { name: 'Enviar mensaje' }));
+
+    const button = screen.getByRole('button', { name: 'Enviando…' });
+    expect(button).toHaveFocus();
+    await user.click(button);
+    expect(sendForm).toHaveBeenCalledOnce();
+  });
+
   it('shows a retryable error when EmailJS rejects the request', async () => {
     sendForm.mockRejectedValue(new Error('network error'));
     render(<ContactForm />);

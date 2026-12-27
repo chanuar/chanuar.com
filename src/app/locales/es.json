@@ -2,7 +2,6 @@
   "language": "Idioma",
   "shell": {
     "skip": "Saltar al contenido",
-    "home": "chanuar.com, inicio",
     "navigation": "Navegación principal",
     "menu": "Menú",
     "work": "Trabajo",
@@ -10,26 +9,35 @@
     "projects": "Proyectos",
     "about": "Sobre mí",
     "contact": "Contacto",
-    "place": "Islas Canarias"
+    "place": "Islas Canarias",
+    "pause": "Pausar animaciones",
+    "play": "Reanudar animaciones"
   },
   "home": {
     "role": "Desarrollador full stack",
     "hero": {
-      "byline": "Carlos Chanuar · Islas Canarias",
-      "title": "Desarrollo aplicaciones de principio a fin, del backend en Java a la interfaz en React",
-      "lede": "Desarrollador full stack en Bitbox / IKEA. Trabajo en la modernización de sistemas en producción y en la integración de agentes de IA en el desarrollo.",
+      "title": "Desarrollo software de principio a fin",
+      "lede": "Soy Carlos Chanuar, desarrollador full stack en Bitbox / IKEA. Modernizo sistemas en producción, del backend en Java a la interfaz en React, e integro agentes de IA en el desarrollo.",
       "work": "Ver mi trabajo",
-      "contact": "Escríbeme"
+      "contact": "Escríbeme",
+      "light": "Luz de la mesa",
+      "now": "Hora de Canarias"
     },
     "desk": {
       "label": "Proyectos sobre la mesa",
-      "caption": "Proyectos personales: SanrioGang Archive, MenuBox, RTLS y Skinfolio",
       "sanriogang": "SanrioGang Archive, archivo de un grupo de música",
       "menubox": "MenuBox, pedidos de comida del equipo",
       "rtls": "RTLS, localización en interiores con UWB",
       "skinfolio": "Skinfolio, mi colección de League of Legends",
       "order": "PEDIDO",
-      "fries": "Patatas"
+      "fries": "Patatas",
+      "refined-windows": "Refined Windows, barra de tareas en Rust",
+      "zones": {
+        "front": "Atención al público",
+        "back": "Rebotica",
+        "office": "Oficina",
+        "storage": "Almacén"
+      }
     },
     "work": {
       "title": "Trabajo en Bitbox / IKEA",
@@ -51,7 +59,10 @@
       "quality": {
         "title": "Tests y quality gates en CI/CD",
         "description": "Tests contra regresiones y CI/CD con quality gates: si fallan los tests o el formato, no se fusiona."
-      }
+      },
+      "figure": "Esquema animado que acompaña a los cuatro casos",
+      "tests": "Tests",
+      "format": "Formato"
     },
     "ai": {
       "title": "Agentes que trabajan como el equipo",
@@ -83,26 +94,42 @@
       },
       "repositories": {
         "title": "Mis repositorios, preparados para agentes",
-        "description": "Cada uno trae su <code>AGENTS.md</code> y skills versionadas, así que el agente sigue mis reglas de tests, accesibilidad y commits.",
+        "description": "Cada uno trae su <code>AGENTS.md</code>, así que el agente sigue mis reglas de tests, accesibilidad y commits.",
         "link": "Ver el AGENTS.md de esta web"
-      }
+      },
+      "readBy": "Lo que lee el agente en este repositorio",
+      "human": "Este paso no está en el archivo. Lo hace una persona.",
+      "clusters": "Tickets que se agrupan por similitud"
     },
     "projects": {
       "title": "Proyectos personales",
-      "introduction": "Aplicaciones que he diseñado y desarrollado fuera del trabajo. Todas están en uso.",
+      "introduction": "Aplicaciones que he diseñado y desarrollado fuera del trabajo.",
       "stack": "Stack",
       "source": "Código",
       "scraping": "Extracción",
-      "transport": "Transporte",
       "engine": "Motor",
       "data": "Datos",
       "contribution": "Papel",
       "designAndDevelopment": "Diseño y desarrollo",
-      "menubox": "El pedido semanal de comida de mi equipo. Un scraper en Python valida y publica las cartas y horarios de 14 restaurantes.",
+      "menubox": "El pedido semanal de comida de mi equipo. Un scraper en Python valida y publica las cartas y horarios de 15 restaurantes.",
       "rtls": "¿Dónde está una etiqueta dentro de una farmacia? Cuatro anclas UWB miden distancias y el plano muestra la posición y el recorrido.",
       "sanriogang": "Canciones, fotos y recuerdos de un grupo de música, con un collage construido alrededor de su logo.",
       "skinfolio": "Sincronizo mi colección de League of Legends con el cliente del juego. Puedes ver qué skins y chromas tengo por campeón y consultar mis últimas adquisiciones.",
-      "more": "Más en GitHub, como mis extensiones de navegador y el código de esta web"
+      "more": "Más en GitHub, como mis extensiones de navegador y el código de esta web",
+      "transport": "Transporte",
+      "visit": "Abrir {{name}}",
+      "onGitHub": "{{name}} en GitHub",
+      "memory": "Memoria en reposo",
+      "memoryValue": "Menos de 30 MB",
+      "accessibility": "Accesibilidad",
+      "accessibilityValue": "Narrador · Teclado · Temas de contraste",
+      "license": "Licencia",
+      "refined-windows": "Mi propia barra de tareas para Windows 11, nativa y sin WebView. Muestra la actividad de GitHub, los límites de uso de Codex y Claude, el sistema y la música, y reúne aplicaciones, notificaciones, sonido y conexiones.",
+      "alt": {
+        "menubox": "Página de restaurantes de MenuBox con las cartas del equipo",
+        "rtls": "Plano de la farmacia en RTLS con el recorrido de una etiqueta y su mapa de calor",
+        "sanriogang": "Portada de SanrioGang Archive con el logo rosa y fotos del grupo"
+      }
     },
     "about": {
       "title": "Sobre mí",
@@ -119,7 +146,20 @@
     "contact": {
       "title": "Una postal desde Canarias",
       "introduction": "Para proyectos, oportunidades o cualquier pregunta, escríbeme aquí o por email.",
-      "stamp": "ESPAÑA"
+      "stamp": "ESPAÑA",
+      "canaryTime": "En Canarias son las"
+    },
+    "taskbar": {
+      "note": "Recreación en HTML con datos de ejemplo. Prueba el volumen y el reloj.",
+      "volume": "Volumen",
+      "calendar": "Calendario"
+    },
+    "rtls": {
+      "hint": "Arrastra la etiqueta, pulsa en otro punto del plano o muévela con las flechas del teclado. Es una simulación en tu navegador, con ruido añadido a cada distancia.",
+      "tag": "Etiqueta T0",
+      "anchor": "Ancla",
+      "estimate": "Posición calculada",
+      "error": "Diferencia"
     }
   },
   "contactForm": {
@@ -140,7 +180,10 @@
     "success": "Mensaje enviado. Te responderé pronto.",
     "error": "No se pudo enviar. Inténtalo de nuevo o usa el email.",
     "sending": "Enviando…",
-    "submit": "Enviar mensaje"
+    "submit": "Enviar mensaje",
+    "missing": "Rellena este campo.",
+    "invalidEmail": "Escribe un email válido, como nombre@dominio.com.",
+    "tooShort": "Escribe al menos {{min}} caracteres."
   },
   "notFound": {
     "title": "Esta página no existe",
@@ -154,7 +197,7 @@
     "action": "Volver al portfolio"
   },
   "metadata": {
-    "homeDescription": "Carlos Chanuar, desarrollador full stack en Bitbox / IKEA. Descubre cómo trabajo con Java y React y explora mis proyectos, como Skinfolio y MenuBox.",
+    "homeDescription": "Carlos Chanuar, desarrollador full stack en Bitbox / IKEA: Java, Spring, React, Next.js y agentes de IA. Proyectos propios como Refined Windows, RTLS y MenuBox.",
     "notFoundTitle": "Página no encontrada - chanuar.com",
     "notFoundDescription": "La página que buscas no existe."
   }

@@ -60,7 +60,7 @@ describe('application router', () => {
     }
     expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute(
       'content',
-      `https://chanuar.com/${page === 'home' ? 'portfolio-og.png' : 'favicon.svg'}`,
+      `https://chanuar.com/${page === 'home' ? 'portfolio-og.jpg' : 'favicon.svg'}`,
     );
     const schema = entry.querySelector('script[type="application/ld+json"]');
     if (schema) {

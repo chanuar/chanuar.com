@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryRouter, RouterProvider } from 'react-router';
@@ -53,25 +53,30 @@ describe('portfolio surfaces', () => {
     expect(screen.getByRole('region', { name: 'Trabajo en Bitbox / IKEA' })).toHaveFocus();
   });
 
-  it('presents the work, the AI harness, all four projects and the contact postcard', () => {
+  it('presents the work, the AI harness, all five projects and the contact postcard', () => {
     renderPage('/');
 
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Desarrollo aplicaciones de principio a fin, del backend en Java a la interfaz en React',
+        name: 'Desarrollo software de principio a fin',
       }),
     ).toBeVisible();
 
     const work = screen.getByRole('region', { name: 'Trabajo en Bitbox / IKEA' });
     expect(within(work).getAllByRole('heading', { level: 3 })).toHaveLength(4);
     expect(work).toHaveTextContent('Software Developer');
+    expect(
+      within(work).getByRole('img', { name: 'Esquema animado que acompaña a los cuatro casos' }),
+    ).toBeInTheDocument();
 
     const ai = screen.getByRole('region', { name: 'Agentes que trabajan como el equipo' });
     const [steps] = within(ai).getAllByRole('list');
     if (!steps) throw new Error('Missing harness steps');
     expect(within(steps).getAllByRole('listitem')).toHaveLength(5);
-    expect(within(ai).getByText('AGENTS.md', { selector: 'code' })).toBeVisible();
+    expect(steps).toHaveTextContent('MCP');
+    expect(steps).toHaveTextContent('JUnit · CI');
+    expect(within(ai).getAllByText('AGENTS.md', { selector: 'code' })).toHaveLength(2);
     expect(within(ai).getByRole('link', { name: 'Ver el AGENTS.md de esta web' })).toHaveAttribute(
       'href',
       'https://github.com/chanuar/chanuar.com/blob/main/AGENTS.md',
@@ -82,23 +87,19 @@ describe('portfolio surfaces', () => {
       within(projects)
         .getAllByRole('article')
         .map((project) => project.id),
-    ).toEqual(['menubox', 'rtls', 'sanriogang', 'skinfolio']);
+    ).toEqual(['refined-windows', 'rtls', 'menubox', 'sanriogang', 'skinfolio']);
     for (const [name, href] of [
-      ['MenuBox', 'https://menubox.chanuar.com'],
-      ['RTLS', 'https://github.com/chanuar/rtls-frontend'],
-      ['SanrioGang Archive', 'https://sanriogangarchive.com'],
-      ['Skinfolio', 'https://skinfolio.chanuar.com'],
-    ]) {
+      ['Refined Windows en GitHub', 'https://github.com/chanuar/refined-windows'],
+      ['RTLS en GitHub', 'https://github.com/chanuar/rtls-frontend'],
+      ['rtls-backend', 'https://github.com/chanuar/rtls-backend'],
+      ['Abrir MenuBox', 'https://menubox.chanuar.com'],
+      ['chanuar/MenuBox', 'https://github.com/chanuar/MenuBox'],
+      ['Abrir SanrioGang Archive', 'https://sanriogangarchive.com'],
+      ['Abrir Skinfolio', 'https://skinfolio.chanuar.com'],
+      ['chanuar/skinfolio', 'https://github.com/chanuar/skinfolio'],
+    ] as const) {
       expect(within(projects).getByRole('link', { name })).toHaveAttribute('href', href);
     }
-    const sources = within(projects)
-      .getAllByRole('link', { name: 'GitHub' })
-      .map((link) => link.getAttribute('href'));
-    expect(sources).toEqual([
-      'https://github.com/chanuar/MenuBox',
-      'https://github.com/chanuar/rtls-backend',
-      'https://github.com/chanuar/skinfolio',
-    ]);
     expect(within(projects).getByRole('link', { name: 'github.com/chanuar' })).toHaveAttribute(
       'href',
       'https://github.com/chanuar',
@@ -131,13 +132,72 @@ describe('portfolio surfaces', () => {
     const user = userEvent.setup();
     const router = renderPage('/');
     const desk = screen.getByRole('list', { name: 'Proyectos sobre la mesa' });
-    expect(within(desk).getAllByRole('link')).toHaveLength(4);
+    expect(within(desk).getAllByRole('link')).toHaveLength(5);
 
     await user.click(
       within(desk).getByRole('link', { name: 'MenuBox, pedidos de comida del equipo' }),
     );
     expect(router.state.location.hash).toBe('#menubox');
     expect(document.getElementById('menubox')).toHaveFocus();
+  });
+
+  it('follows the hour with the theme and without a 3D scene', async () => {
+    renderPage('/');
+    const hour = screen.getByRole('slider', { name: /Luz de la mesa/ });
+
+    fireEvent.change(hour, { target: { value: '23' } });
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
+    expect(hour).toHaveAttribute('aria-valuetext', '23:00');
+    fireEvent.change(hour, { target: { value: '13' } });
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
+
+    await waitFor(() => expect(hour.closest('section')).toHaveClass('is-flat'));
+    cleanup();
+    expect(document.documentElement).not.toHaveAttribute('data-theme');
+  });
+
+  it('marks the part of AGENTS.md that each harness step reads', async () => {
+    const user = userEvent.setup();
+    renderPage('/');
+    const guide = document.getElementById('agent-guide');
+    const marked = () => guide?.querySelectorAll('.is-read').length;
+    expect(marked()).toBeGreaterThan(0);
+
+    const review = screen.getByRole('button', { name: /Revisión humana/ });
+    await user.click(review);
+    expect(review).toHaveAttribute('aria-current', 'step');
+    expect(marked()).toBe(0);
+    expect(guide).toHaveClass('is-human');
+  });
+
+  it('opens the taskbar panels and closes them with Escape', async () => {
+    const user = userEvent.setup();
+    renderPage('/');
+    const volume = screen.getByRole('button', { name: 'Volumen 60' });
+
+    await user.click(volume);
+    expect(volume).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.change(screen.getByRole('slider', { name: 'Volumen' }), { target: { value: '25' } });
+    expect(volume).toHaveTextContent('25');
+
+    await user.click(screen.getByRole('button', { name: /Calendario/ }));
+    expect(volume).toHaveAttribute('aria-expanded', 'false');
+    await user.keyboard('[Escape]');
+    const calendar = screen.getByRole('button', { name: /Calendario/ });
+    expect(calendar).toHaveAttribute('aria-expanded', 'false');
+    expect(calendar).toHaveFocus();
+  });
+
+  it('moves the RTLS tag with the arrow keys', async () => {
+    const user = userEvent.setup();
+    renderPage('/');
+    const tag = screen.getByRole('slider', { name: 'Etiqueta T0' });
+    expect(tag).toHaveAttribute('aria-valuetext', '4,60 m, 3,40 m');
+
+    tag.focus();
+    await user.keyboard('[ArrowRight][ArrowUp]');
+    expect(tag).toHaveAttribute('aria-valuetext', '4,90 m, 3,10 m');
+    expect(document.querySelector('[data-error]')).toHaveTextContent(/^\d+ cm$/);
   });
 
   it.each([
@@ -193,7 +253,7 @@ describe('portfolio surfaces', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: 'I build applications end to end, from Java backends to React interfaces',
+        name: 'I build software from end to end',
       }),
     ).toBeVisible();
     expect(screen.getByRole('region', { name: 'Work at Bitbox / IKEA' })).toBeVisible();

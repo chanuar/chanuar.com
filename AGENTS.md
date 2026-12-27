@@ -1,24 +1,44 @@
 # chanuar.com
 
-Portfolio built with Vite, React 19, React Router 7 Data Mode and strict TypeScript. Skinfolio and MenuBox live in their own repositories ([chanuar/skinfolio](https://github.com/chanuar/skinfolio), [chanuar/MenuBox](https://github.com/chanuar/MenuBox)); product work for them does not belong here.
+The portfolio of Carlos Chanuar: a prerendered Vite app (React 19, React Router 7 Data Mode, strict TypeScript) on Cloudflare Pages. The products it links to live in their own repositories.
 
-## Structure
+## Commands
 
-- `src/app/` owns startup, routing, metadata, body environments, the home page and the portfolio-styled 404.
-- `prerender.mjs` and `src/app/prerender.tsx` generate the public HTML at build time from the shared router. Keep `router.tsx` importable without a DOM; `main.tsx` hydrates the generated content.
-- Keep the identity in `src/app/Home.tsx`, root metadata and the root `ProfilePage` JSON-LD in sync.
-- Every route surface has one `<main id="main-content" tabIndex={-1}>`. Preserve the skip link and route-change focus restoration.
+- Before handoff: `npm run lint && npm run format:check && npm test && npm run build`. ESLint fails on warnings.
+- One test file: `npx vitest run src/app/Home.test.tsx`.
+- `npm run build` prerenders `dist/`. Check hydration with `npm run preview`, because the dev server starts from an empty page.
+- Husky runs lint-staged before commits, and type checks and tests before pushes. Do not bypass it.
+- Cloudflare deploys every push to `main`.
 
-## Routes and languages
+## Content
 
-- Public routes are `/` (Spanish) and `/en` (English). The URL decides the language; keep `lang` and metadata aligned with it.
-- Keep `src/app/locales/es.json` and `src/app/locales/en.json` in sync.
-- Changing `/`, `/en` or the 404 means updating the router tree, `index.html` / `en.html`, Vite build inputs, route metadata, hreflang links and `sitemap.xml` together.
-- Canonical URLs use `https://chanuar.com` without trailing slashes except `/`. Preserve the `/en/` to `/en` redirect.
-- Unknown routes render the portfolio 404 with `noindex`, and `404.html` plus Cloudflare Pages must return a real 404 status.
+- Every text exists in `src/app/locales/es.json` and `en.json`. Change both; a test compares their keys.
+- Copy is neutral and factual. Check a project claim against that project's repository before writing it.
+- The work section describes private systems. Never add internal names, data or screenshots.
+- The AI section shows this file and highlights the lines listed in `src/app/home/agentGuide.ts`. Update that list when you edit this file; a test checks it.
 
-## Setup and checks
+## Routes and metadata
 
-- Node 24.21.0 (`.node-version`). Copy `.env.example` to `.env` for the EmailJS contact form.
-- Before handoff run `npm run lint`, `npm run format:check`, `npm test` and `npm run build`. Husky runs them on commit and push; don't bypass it.
-- `npm run build` prerenders the site; deploy `dist/`.
+- The URL decides the language: `/` is Spanish and `/en` is English, without a trailing slash.
+- Page metadata exists twice: in `index.html` and `en.html`, and in `src/app/RouteEnvironment.tsx`. Tests compare them.
+- A new route also needs a Vite input, an entry in `prerender.mjs`, hreflang links and `public/sitemap.xml`.
+- Unknown paths return `404.html` with a real 404 status and `noindex`.
+
+## Rendering
+
+- `router.tsx` and everything it imports must load without a DOM, because the build renders it in Node.
+- Read the clock, media queries and hydration state through `src/app/browser.ts`. Reading them during render breaks hydration.
+- Only `desk.ts`, `models.ts` and `textures.ts` in `src/app/scene/` may import three.js. `Hero.tsx` loads them after the first paint.
+- Without WebGL or JavaScript the hero shows the images in `public/desk/`. Replace them, in both languages, when the desk changes.
+- Each function in `src/app/scene/` that adds listeners or observers returns a way to stop them, because StrictMode mounts twice.
+
+## Design and accessibility
+
+- Colors are `light-dark()` pairs at the top of `portfolio.css`. The hour slider sets `data-theme` on `<html>`.
+- Motion that starts by itself must follow `useMotionAllowed`, which covers `prefers-reduced-motion` and the pause button. Loops stop off screen with `whileVisible`.
+- Every route has one `<main id="main-content" tabIndex={-1}>`. Keep the skip link and the focus change after navigation.
+- What a canvas shows must also exist as text, links or controls.
+
+## Never commit
+
+`.env` files, build output or personal data.

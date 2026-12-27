@@ -7,8 +7,6 @@ import { useTranslation } from 'react-i18next';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
-const EASE = 'power4.out';
-
 function fontsReady() {
   return 'fonts' in document ? document.fonts.ready : Promise.resolve();
 }
@@ -17,88 +15,72 @@ function playEntrance(headline: HTMLElement) {
   gsap.set('[data-enter]', { visibility: 'visible' });
   const split = SplitText.create(headline, {
     type: 'lines',
+    mask: 'lines',
     tag: 'span',
     linesClass: 'split-line',
   });
   gsap
-    .timeline({ defaults: { ease: EASE, duration: 0.5 }, onComplete: () => split.revert() })
-    .from('.hero-byline', { opacity: 0, y: 8 })
-    .from(split.lines, { opacity: 0, y: 12, stagger: 0.06 }, '<0.05')
-    .from('.hero .lede, .hero-actions', { opacity: 0, y: 8, stagger: 0.06 }, '-=0.3')
-    .from('.desk-items > li', { opacity: 0, y: 12, stagger: 0.05 }, '<0.1');
-}
-
-function revealOnScroll() {
-  const elements = gsap.utils.toArray<HTMLElement>('[data-reveal]');
-  gsap.set(elements, { opacity: 0, y: 8 });
-  ScrollTrigger.batch(elements, {
-    start: 'top 90%',
-    once: true,
-    onEnter: (batch) =>
-      gsap.to(batch, { opacity: 1, y: 0, duration: 0.45, ease: EASE, stagger: 0.05 }),
-  });
-}
-
-function scrubHarness() {
-  const steps = gsap.utils.toArray<HTMLElement>('.steps li');
-  const run = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: '.steps', start: 'top 70%', end: 'bottom 45%', scrub: 0.4 },
-  });
-  steps.forEach((step, index) => {
-    run
-      .from(step.querySelector('.step-dot'), { '--on': 0, duration: 0.15 }, index)
-      .from(step.querySelectorAll('strong, p, .mono'), { opacity: 0.35, duration: 0.15 }, index);
-    if (index < steps.length - 1) {
-      run.from(step.querySelector('.step-line'), { scaleY: 0, duration: 1 }, index);
-    }
-  });
-}
-
-function revealProjects() {
-  gsap.utils.toArray<HTMLElement>('.project').forEach((card) => {
-    const fromRight = card.classList.contains('is-right');
-    gsap
-      .timeline({
-        defaults: { ease: EASE },
-        scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' },
-      })
-      .from(card, { opacity: 0, x: fromRight ? 48 : -48, duration: 0.7 })
-      .fromTo(
-        card.querySelector('.shot'),
-        {
-          clipPath: fromRight
-            ? 'inset(0% 0% 0% 100% round 12px)'
-            : 'inset(0% 100% 0% 0% round 12px)',
-        },
-        { clipPath: 'inset(0% 0% 0% 0% round 12px)', duration: 0.8, ease: 'power3.inOut' },
-        0.1,
-      )
-      .from(
-        card.querySelectorAll('.project-body > *'),
-        { opacity: 0, y: 12, duration: 0.5, stagger: 0.06 },
-        0.3,
-      );
-  });
-}
-
-function scrubShots() {
-  gsap.utils.toArray<HTMLImageElement>('.shot img').forEach((image) => {
-    gsap.fromTo(
-      image,
-      { scale: 1.08 },
-      {
-        scale: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: image.parentElement,
-          start: 'top bottom',
-          end: 'top 35%',
-          scrub: 0.4,
-        },
-      },
+    .timeline({ onComplete: () => split.revert() })
+    .from(split.lines, { yPercent: 105, duration: 0.8, ease: 'power4.out', stagger: 0.08 })
+    .from(
+      '.lede, .actions, .daylight',
+      { opacity: 0, y: 14, duration: 0.6, ease: 'power3.out', stagger: 0.07 },
+      0.25,
     );
+}
+
+function scrubScenes() {
+  gsap.utils.toArray<SVGPathElement>('.ridge').forEach((ridge, index) => {
+    gsap.from(ridge, {
+      y: 30 + index * 34,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.windows',
+        start: 'top bottom',
+        end: 'bottom bottom',
+        scrub: 0.4,
+      },
+    });
   });
+  gsap.fromTo(
+    '.menubox-shot',
+    { y: 90, rotation: 3 },
+    {
+      y: -30,
+      rotation: -1.5,
+      ease: 'none',
+      scrollTrigger: { trigger: '.menubox', start: 'top bottom', end: 'bottom top', scrub: 0.5 },
+    },
+  );
+  gsap.fromTo(
+    '.sanrio-picture img',
+    { yPercent: -7, scale: 1.14 },
+    {
+      yPercent: 7,
+      scale: 1.04,
+      ease: 'none',
+      scrollTrigger: { trigger: '.sanrio', start: 'top bottom', end: 'bottom top', scrub: true },
+    },
+  );
+  gsap.from('.skin', {
+    y: (index: number) => (1 - index) * 120,
+    rotation: 0,
+    ease: 'none',
+    scrollTrigger: { trigger: '.skins', start: 'top 85%', end: 'top 20%', scrub: 0.5 },
+  });
+  gsap.from('.postcard', {
+    y: 120,
+    rotation: -7,
+    ease: 'none',
+    scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'top 25%', scrub: 0.6 },
+  });
+}
+
+function stampPostcard() {
+  gsap
+    .timeline({ scrollTrigger: { trigger: '.stamp', start: 'top 70%' } })
+    .from('.stamp', { scale: 1.5, opacity: 0, duration: 0.4, ease: 'power3.out' })
+    .from('.postmark', { scale: 1.3, opacity: 0, duration: 0.3, ease: 'power4.out' }, 0.45);
 }
 
 export function usePortfolioMotion(
@@ -110,20 +92,18 @@ export function usePortfolioMotion(
   useGSAP(
     () => {
       gsap.matchMedia(scope).add('(prefers-reduced-motion: no-preference)', (context) => {
-        let active = true;
+        let isActive = true;
         void fontsReady().then(() => {
-          if (!active || !headline.current) return;
+          if (!isActive || !headline.current) return;
           const target = headline.current;
           context.add(() => {
             playEntrance(target);
-            revealOnScroll();
-            scrubHarness();
-            revealProjects();
-            scrubShots();
+            scrubScenes();
+            stampPostcard();
           });
         });
         return () => {
-          active = false;
+          isActive = false;
         };
       });
     },
