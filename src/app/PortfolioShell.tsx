@@ -1,7 +1,4 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import '@fontsource-variable/mona-sans/wdth.css';
@@ -9,8 +6,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './portfolio.css';
 import { setMotionPaused, useMotionPaused } from './browser';
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import { useScrollMotion } from './loadMotion';
 
 const SECTIONS = [
   ['experiencia', 'work'],
@@ -113,13 +109,11 @@ export function PortfolioShell() {
     isReadingDown && !menuOpen && 'is-away',
   ].filter(Boolean);
 
-  useGSAP(() => {
-    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.to(progress.current, {
-        scaleX: 1,
-        ease: 'none',
-        scrollTrigger: { start: 0, end: 'max', scrub: 0.3 },
-      });
+  useScrollMotion(({ gsap }) => {
+    gsap.to(progress.current, {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: { start: 0, end: 'max', scrub: 0.3 },
     });
   });
 

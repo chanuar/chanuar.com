@@ -1,7 +1,7 @@
 import type { CSSProperties, PointerEvent } from 'react';
-import gsap from 'gsap';
 import { useTranslation } from 'react-i18next';
 import { useMotionAllowed } from '../browser';
+import { loadMotion } from '../loadMotion';
 import { clamp } from '../scene/sky';
 import { Facts } from './Facts';
 import { RefinedWindows } from './RefinedWindows';
@@ -34,7 +34,9 @@ function MenuBox() {
         </div>
         <img
           className="menubox-shot"
-          src="/projects/menubox.jpg"
+          src="/projects/menubox.webp"
+          srcSet="/projects/menubox-800.webp 800w, /projects/menubox.webp 1440w"
+          sizes="(max-width: 900px) 128vw, 64vw"
           width="1440"
           height="960"
           alt={t('home.projects.alt.menubox')}
@@ -57,7 +59,9 @@ function SanrioGang() {
     >
       <div className="sanrio-picture">
         <img
-          src="/projects/sanriogang.jpg"
+          src="/projects/sanriogang.webp"
+          srcSet="/projects/sanriogang-800.webp 800w, /projects/sanriogang.webp 1440w"
+          sizes="(max-width: 900px) 150vw, 100vw"
           width="1440"
           height="960"
           alt={t('home.projects.alt.sanriogang')}
@@ -84,13 +88,14 @@ function SanrioGang() {
 function SkinCard({ position }: { position: number }) {
   const animate = useMotionAllowed();
 
-  function tilt(event: PointerEvent<HTMLDivElement>) {
+  async function tilt(event: PointerEvent<HTMLDivElement>) {
     if (!animate || event.pointerType !== 'mouse') return;
     const card = event.currentTarget;
     const stack = card.parentElement?.getBoundingClientRect();
     if (!stack) return;
     const x = clamp((event.clientX - stack.left - card.offsetLeft) / card.offsetWidth, 0, 1);
     const y = clamp((event.clientY - stack.top - card.offsetTop) / card.offsetHeight, 0, 1);
+    const { gsap } = await loadMotion();
     gsap.to(card.firstElementChild, {
       rotationY: (x - 0.5) * 26,
       rotationX: (0.5 - y) * 20,
@@ -103,9 +108,11 @@ function SkinCard({ position }: { position: number }) {
     });
   }
 
-  function rest(event: PointerEvent<HTMLDivElement>) {
+  async function rest(event: PointerEvent<HTMLDivElement>) {
     if (!animate) return;
-    gsap.to(event.currentTarget.firstElementChild, {
+    const card = event.currentTarget;
+    const { gsap } = await loadMotion();
+    gsap.to(card.firstElementChild, {
       rotationX: 0,
       rotationY: 0,
       '--shine': 0,
@@ -119,10 +126,18 @@ function SkinCard({ position }: { position: number }) {
     <div
       className="skin"
       style={{ '--position': position } as CSSProperties}
-      onPointerMove={tilt}
-      onPointerLeave={rest}
+      onPointerMove={(event) => void tilt(event)}
+      onPointerLeave={(event) => void rest(event)}
     >
-      <span />
+      <span>
+        <img
+          src={`/projects/skinfolio-${position + 1}.webp`}
+          width="426"
+          height="267"
+          alt=""
+          loading="lazy"
+        />
+      </span>
     </div>
   );
 }

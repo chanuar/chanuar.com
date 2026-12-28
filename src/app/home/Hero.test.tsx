@@ -1,5 +1,4 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { createRef } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { setMotionPaused } from '../browser';
 import i18n from '../i18n';
@@ -39,7 +38,7 @@ afterEach(() => {
   createDeskMock.mockReset();
 });
 
-const renderHero = () => render(<Hero headline={createRef()} />);
+const renderHero = () => render(<Hero />);
 const deskRequested = () => waitFor(() => expect(createDeskMock).toHaveBeenCalled());
 
 it('applies the language and hour chosen while the desk was loading', async () => {

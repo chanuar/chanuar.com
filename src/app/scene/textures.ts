@@ -71,10 +71,10 @@ export function grain() {
 }
 
 export async function sleeve() {
-  const image = await loadImage('/projects/sanriogang.jpg');
+  const image = await loadImage('/projects/sanriogang-sleeve.webp');
   return toTexture(
     surface(1024, 1024, (context, width, height) => {
-      context.drawImage(image, 344, 66, 540, 540, 0, 0, width, height);
+      context.drawImage(image, 0, 0, width, height);
       const edge = context.createLinearGradient(0, 0, 26, 0);
       edge.addColorStop(0, 'rgb(255 255 255 / 0.22)');
       edge.addColorStop(1, 'rgb(255 255 255 / 0)');
@@ -254,7 +254,7 @@ export function blueprint(zones: DeskLabels['zones']) {
 }
 
 export async function skinCard() {
-  const image = await loadImage('/projects/skinfolio.jpg');
+  const image = await loadImage('/projects/skinfolio-1.webp');
   return toTexture(
     surface(640, 896, (context, width, height) => {
       const gold = context.createLinearGradient(0, 0, width, height);
@@ -271,7 +271,7 @@ export async function skinCard() {
       context.roundRect(26, 26, width - 52, height - 52, 24);
       context.clip();
       context.filter = 'contrast(1.05) saturate(1.1)';
-      context.drawImage(image, 190, 221, 122, 171, 0, 0, width, height);
+      context.drawImage(image, 130, 0, 122, 171, 0, 0, width, height);
       context.filter = 'none';
       const shade = context.createLinearGradient(0, height * 0.52, 0, height);
       shade.addColorStop(0, 'rgb(6 10 24 / 0)');

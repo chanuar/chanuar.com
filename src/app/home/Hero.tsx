@@ -1,7 +1,7 @@
-import { useEffect, useEffectEvent, useMemo, useRef, useState, type RefObject } from 'react';
-import gsap from 'gsap';
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useHydrated, useMotionAllowed } from '../browser';
+import { loadMotion } from '../loadMotion';
 import { PROJECT_IDS, type ProjectId } from '../projectIds';
 import type { Desk } from '../scene/desk';
 import { dropBelow } from '../scene/framing';
@@ -10,14 +10,29 @@ import { canaryHour, formatHour, startHour, sunAt } from '../scene/sky';
 const POSTER_HOUR = 11;
 const SPACE_BELOW_COPY = 24;
 
-function supportsScene() {
+function openGraphics(canvas: HTMLCanvasElement) {
   const connection = (navigator as { connection?: { saveData?: boolean } }).connection;
-  if (connection?.saveData) return false;
-  const context = document
-    .createElement('canvas')
-    .getContext('webgl2', { failIfMajorPerformanceCaveat: true });
-  context?.getExtension('WEBGL_lose_context')?.loseContext();
-  return context !== null;
+  if (connection?.saveData) return null;
+  return canvas.getContext('webgl2', { antialias: true, failIfMajorPerformanceCaveat: true });
+}
+
+async function sweepHour(
+  from: number,
+  to: number,
+  duration: number,
+  show: (hour: number) => void,
+  signal: AbortSignal,
+) {
+  const { gsap } = await loadMotion();
+  if (signal.aborted) return;
+  const light = { hour: from };
+  const tween = gsap.to(light, {
+    hour: to,
+    duration,
+    ease: 'power3.inOut',
+    onUpdate: () => show(light.hour),
+  });
+  signal.addEventListener('abort', () => void tween.kill());
 }
 
 const bottomOf = (copy: HTMLElement) => copy.offsetTop + copy.offsetHeight + SPACE_BELOW_COPY;
@@ -29,7 +44,7 @@ function whenIdle() {
   });
 }
 
-export function Hero({ headline }: { headline: RefObject<HTMLSpanElement | null> }) {
+export function Hero() {
   const { t, i18n } = useTranslation();
   const animate = useMotionAllowed();
   const isHydrated = useHydrated();
@@ -37,7 +52,8 @@ export function Hero({ headline }: { headline: RefObject<HTMLSpanElement | null>
   const canvas = useRef<HTMLCanvasElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const links = useRef(new Map<ProjectId, HTMLAnchorElement>());
-  const sweep = useRef({ hour: 0, hasPlayed: false });
+  const sweep = useRef<AbortController>(null);
+  const hasOpened = useRef(false);
   const [desk, setDesk] = useState<Desk | null>(null);
   const [isFlat, setIsFlat] = useState(false);
   const [nearby, setNearby] = useState<ProjectId | null>(null);
@@ -64,16 +80,16 @@ export function Hero({ headline }: { headline: RefObject<HTMLSpanElement | null>
   );
   const currentLabels = useEffectEvent(() => labels);
 
-  function sweepTo(from: number, to: number, duration: number) {
-    sweep.current.hour = from;
-    gsap.to(sweep.current, {
-      hour: to,
-      duration: animate ? duration : 0,
-      ease: 'power3.inOut',
-      overwrite: true,
-      onUpdate: () => setChosenHour(sweep.current.hour),
-    });
+  function sweepTo(from: number, to: number, duration: number, show: (hour: number) => void) {
+    sweep.current?.abort();
+    if (!animate) {
+      show(to);
+      return;
+    }
+    sweep.current = new AbortController();
+    void sweepHour(from, to, duration, show, sweep.current.signal);
   }
+  const openWith = useEffectEvent(sweepTo);
 
   useEffect(() => {
     const surface = stage.current;
@@ -105,7 +121,8 @@ export function Hero({ headline }: { headline: RefObject<HTMLSpanElement | null>
     async function start(element: HTMLCanvasElement, text: HTMLElement) {
       await whenIdle();
       if (!isCurrent) return;
-      if (!supportsScene()) {
+      const context = openGraphics(element);
+      if (!context) {
         setIsFlat(true);
         return;
       }
@@ -113,6 +130,7 @@ export function Hero({ headline }: { headline: RefObject<HTMLSpanElement | null>
       if (!isCurrent) return;
       const scene = await createDesk({
         canvas: element,
+        context,
         labels: currentLabels(),
         contentBottom: () => bottomOf(text),
         onSelect: (id) =>
@@ -166,19 +184,12 @@ export function Hero({ headline }: { headline: RefObject<HTMLSpanElement | null>
   );
 
   useEffect(() => {
-    const light = sweep.current;
-    if (!desk || !animate || light.hasPlayed || openingHour === null) return;
-    light.hasPlayed = true;
+    if (!desk || !animate || hasOpened.current || openingHour === null) return;
+    hasOpened.current = true;
     if (!sunAt(openingHour).isDay || openingHour === POSTER_HOUR) return;
-    light.hour = POSTER_HOUR;
     desk.light(POSTER_HOUR);
-    gsap.to(light, {
-      hour: openingHour,
-      duration: 2.4,
-      ease: 'power3.inOut',
-      onUpdate: () => desk.light(light.hour),
-    });
-    return () => gsap.killTweensOf(light);
+    openWith(POSTER_HOUR, openingHour, 2.4, desk.light);
+    return () => sweep.current?.abort();
   }, [desk, animate, openingHour]);
 
   const hourLabel = hour === null ? '' : formatHour(hour, i18n.language);
@@ -191,9 +202,7 @@ export function Hero({ headline }: { headline: RefObject<HTMLSpanElement | null>
       </div>
       <div ref={copy} className="hero-copy">
         <h1 id="hero-title" data-enter>
-          <span key={i18n.language} ref={headline}>
-            {t('home.hero.title')}
-          </span>
+          {t('home.hero.title')}
         </h1>
         <p className="lede" data-enter>
           {t('home.hero.lede')}
@@ -239,14 +248,14 @@ export function Hero({ headline }: { headline: RefObject<HTMLSpanElement | null>
           aria-valuetext={hourLabel || undefined}
           disabled={!isHydrated}
           onChange={(event) => {
-            gsap.killTweensOf(sweep.current);
+            sweep.current?.abort();
             setChosenHour(Number(event.target.value));
           }}
         />
         <button
           type="button"
           disabled={!isHydrated}
-          onClick={() => sweepTo(hour ?? 12, canaryHour(), 1.4)}
+          onClick={() => sweepTo(hour ?? 12, canaryHour(), 1.4, setChosenHour)}
         >
           {t('home.hero.now')}
         </button>

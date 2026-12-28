@@ -1,35 +1,10 @@
-import { useEffect, type RefObject } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { loadMotion, useScrollMotion } from './loadMotion';
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
+type Gsap = typeof gsap;
 
-function fontsReady() {
-  return 'fonts' in document ? document.fonts.ready : Promise.resolve();
-}
-
-function playEntrance(headline: HTMLElement) {
-  gsap.set('[data-enter]', { visibility: 'visible' });
-  const split = SplitText.create(headline, {
-    type: 'lines',
-    mask: 'lines',
-    tag: 'span',
-    linesClass: 'split-line',
-  });
-  gsap
-    .timeline({ onComplete: () => split.revert() })
-    .from(split.lines, { yPercent: 105, duration: 0.8, ease: 'power4.out', stagger: 0.08 })
-    .from(
-      '.lede, .actions, .daylight',
-      { opacity: 0, y: 14, duration: 0.6, ease: 'power3.out', stagger: 0.07 },
-      0.25,
-    );
-}
-
-function scrubScenes() {
+function scrubScenes(gsap: Gsap) {
   gsap.utils.toArray<SVGPathElement>('.ridge').forEach((ridge, index) => {
     gsap.from(ridge, {
       y: 30 + index * 34,
@@ -76,41 +51,24 @@ function scrubScenes() {
   });
 }
 
-function stampPostcard() {
+function stampPostcard(gsap: Gsap) {
   gsap
     .timeline({ scrollTrigger: { trigger: '.stamp', start: 'top 70%' } })
     .from('.stamp', { scale: 1.5, opacity: 0, duration: 0.4, ease: 'power3.out' })
     .from('.postmark', { scale: 1.3, opacity: 0, duration: 0.3, ease: 'power4.out' }, 0.45);
 }
 
-export function usePortfolioMotion(
-  scope: RefObject<HTMLElement | null>,
-  headline: RefObject<HTMLElement | null>,
-) {
+export function usePortfolioMotion() {
   const { i18n } = useTranslation();
 
-  useGSAP(
-    () => {
-      gsap.matchMedia(scope).add('(prefers-reduced-motion: no-preference)', (context) => {
-        let isActive = true;
-        void fontsReady().then(() => {
-          if (!isActive || !headline.current) return;
-          const target = headline.current;
-          context.add(() => {
-            playEntrance(target);
-            scrubScenes();
-            stampPostcard();
-          });
-        });
-        return () => {
-          isActive = false;
-        };
-      });
-    },
-    { scope },
-  );
+  useScrollMotion(({ gsap }) => {
+    scrubScenes(gsap);
+    stampPostcard(gsap);
+  });
 
   useEffect(() => {
-    if (ScrollTrigger.getAll().length > 0) ScrollTrigger.refresh();
+    void loadMotion().then(({ ScrollTrigger }) => {
+      if (ScrollTrigger.getAll().length > 0) ScrollTrigger.refresh();
+    });
   }, [i18n.language]);
 }

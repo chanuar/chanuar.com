@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
-import gsap from 'gsap';
 import { useTranslation } from 'react-i18next';
 import { useCurrentMinute, useMotionAllowed } from '../browser';
+import { loadMotion } from '../loadMotion';
 import { canaryHour, CANARY_TIME_ZONE, formatHour } from '../scene/sky';
 import { Facts } from './Facts';
 
@@ -120,16 +120,18 @@ function Taskbar() {
     return () => listeners.abort();
   }, [panel]);
 
-  function followPointer(event: PointerEvent<HTMLDivElement>) {
+  async function followPointer(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== 'mouse') return;
     const bar = event.currentTarget;
+    const { clientX } = event;
     const { left } = bar.getBoundingClientRect();
-    bar.style.setProperty('--glow-x', `${event.clientX - left}px`);
+    bar.style.setProperty('--glow-x', `${clientX - left}px`);
     bar.style.setProperty('--glow', '1');
     if (!animate) return;
+    const { gsap } = await loadMotion();
     bar.querySelectorAll<HTMLElement>('.apps i').forEach((app) => {
       const center = left + app.offsetLeft + app.offsetWidth / 2;
-      const nearness = Math.exp(-(((event.clientX - center) / APP_REACH) ** 2));
+      const nearness = Math.exp(-(((clientX - center) / APP_REACH) ** 2));
       gsap.to(app, {
         y: -9 * nearness,
         scale: 1 + nearness * 0.26,
@@ -140,9 +142,11 @@ function Taskbar() {
     });
   }
 
-  function release(event: PointerEvent<HTMLDivElement>) {
-    event.currentTarget.style.setProperty('--glow', '0');
-    gsap.to(event.currentTarget.querySelectorAll('.apps i'), {
+  async function release(event: PointerEvent<HTMLDivElement>) {
+    const bar = event.currentTarget;
+    bar.style.setProperty('--glow', '0');
+    const { gsap } = await loadMotion();
+    gsap.to(bar.querySelectorAll('.apps i'), {
       y: 0,
       scale: 1,
       duration: 0.4,
@@ -163,8 +167,8 @@ function Taskbar() {
       <div
         ref={dock}
         className="dock"
-        onPointerMove={followPointer}
-        onPointerLeave={release}
+        onPointerMove={(event) => void followPointer(event)}
+        onPointerLeave={(event) => void release(event)}
         onBlur={({ currentTarget, relatedTarget }) => {
           if (relatedTarget && !currentTarget.contains(relatedTarget)) setPanel(null);
         }}

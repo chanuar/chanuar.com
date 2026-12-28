@@ -58,6 +58,7 @@ try {
     for (const asset of template.window.document.querySelectorAll(
       'script[src], link[rel="stylesheet"], link[rel="modulepreload"]',
     )) {
+      if (asset.matches('script')) asset.setAttribute('fetchpriority', 'low');
       rendered.window.document.head.appendChild(asset);
     }
     await writeFile(`dist/${file}`, rendered.serialize());

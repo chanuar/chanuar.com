@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { About } from './home/About';
 import { Ai } from './home/Ai';
 import { Contact } from './home/Contact';
@@ -8,13 +7,11 @@ import { Work } from './home/Work';
 import { usePortfolioMotion } from './usePortfolioMotion';
 
 export function Home() {
-  const main = useRef<HTMLElement>(null);
-  const headline = useRef<HTMLSpanElement>(null);
-  usePortfolioMotion(main, headline);
+  usePortfolioMotion();
 
   return (
-    <main id="main-content" ref={main} tabIndex={-1}>
-      <Hero headline={headline} />
+    <main id="main-content" tabIndex={-1}>
+      <Hero />
       <Work />
       <Ai />
       <Projects />

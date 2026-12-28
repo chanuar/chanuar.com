@@ -29,6 +29,7 @@ The portfolio of Carlos Chanuar: a prerendered Vite app (React 19, React Router 
 - `router.tsx` and everything it imports must load without a DOM, because the build renders it in Node.
 - Read the clock, media queries and hydration state through `src/app/browser.ts`. Reading them during render breaks hydration.
 - Only `desk.ts`, `models.ts` and `textures.ts` in `src/app/scene/` may import three.js. `Hero.tsx` loads them after the first paint.
+- GSAP loads after the first paint through `src/app/loadMotion.ts`; only `motion.ts` may import it. The hero text enters with CSS, so it never waits for JavaScript.
 - The hero paints an image from `public/desk/` at once, and the 3D desk replaces it in place. Without WebGL or JavaScript the image stays.
 - `framing.ts` and the `.poster` rules must frame the desk alike. When either or the desk changes, capture the images again in both languages at 11:00 and 22:00: 2500 x 1535 joined from 1240 x 1023 at 1.5x and 2500 x 1000, and 390 x 1300 at 2x.
 - Each function in `src/app/scene/` that adds listeners or observers returns a way to stop them, because StrictMode mounts twice.

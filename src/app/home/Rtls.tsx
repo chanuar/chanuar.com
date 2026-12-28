@@ -108,7 +108,9 @@ export function Rtls() {
         </div>
         <div className="rtls-foot">
           <img
-            src="/projects/rtls.jpg"
+            src="/projects/rtls.webp"
+            srcSet="/projects/rtls-800.webp 800w, /projects/rtls.webp 1440w"
+            sizes="(max-width: 900px) 92vw, 40vw"
             width="1440"
             height="960"
             alt={t('home.projects.alt.rtls')}

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
 import { Trans, useTranslation } from 'react-i18next';
 import { isStacked, useMotionAllowed } from '../browser';
 import { createDots } from '../scene/dots';
@@ -48,12 +47,9 @@ function Harness() {
     const limit = Math.max(0, page.current.scrollHeight - view.current.clientHeight);
     const firstExcerpt = page.current.querySelector<HTMLElement>('.is-read');
     const lead = isStacked() ? 16 : 72;
-    gsap.to(page.current, {
-      y: -clamp((firstExcerpt?.offsetTop ?? limit) - lead, 0, limit),
-      duration: animate ? 0.6 : 0,
-      ease: 'power3.inOut',
-      overwrite: true,
-    });
+    const offset = clamp((firstExcerpt?.offsetTop ?? limit) - lead, 0, limit);
+    page.current.style.transition = animate ? '' : 'none';
+    page.current.style.transform = `translateY(${-offset}px)`;
   }, [active, animate]);
 
   return (

@@ -39,6 +39,7 @@ type Drag = {
 };
 type DeskOptions = {
   canvas: HTMLCanvasElement;
+  context: WebGL2RenderingContext;
   labels: DeskLabels;
   contentBottom: () => number;
   onSelect: (id: ProjectId) => void;
@@ -55,6 +56,8 @@ const QUALITY_CHECK_MS = 900;
 const PAUSE_MS = 1000;
 const LONGEST_COMPILE_MS = 1500;
 const CLICK_TRAVEL = 6;
+const SMALLEST_VISIBLE_SHARE = 0.1;
+const LATIN_SAMPLE = 'RTLS';
 const ROUTE_START = 0.42;
 const ROUTE_PHASE = Math.asin(ROUTE_START * 2 - 1);
 
@@ -101,6 +104,7 @@ const nextTask = () => wait(0);
 
 export async function createDesk({
   canvas,
+  context,
   labels,
   contentBottom,
   onSelect,
@@ -108,15 +112,16 @@ export async function createDesk({
   onFrame,
   onLost,
 }: DeskOptions) {
-  await Promise.all([
-    document.fonts.load('400 40px "IBM Plex Mono"'),
-    document.fonts.load('500 40px "IBM Plex Mono"'),
-    document.fonts.load('600 40px "Mona Sans Variable"'),
+  const fonts = Promise.all([
+    document.fonts.load('400 40px "IBM Plex Mono"', LATIN_SAMPLE),
+    document.fonts.load('500 40px "IBM Plex Mono"', LATIN_SAMPLE),
+    document.fonts.load('600 40px "Mona Sans Variable"', LATIN_SAMPLE),
   ]);
-  const [sleeveMap, cardMap] = await Promise.all([sleeve(), skinCard()]);
+  const [sleeveMap, cardMap] = await Promise.all([sleeve(), fonts.then(skinCard)]);
 
   const container = canvas.parentElement ?? canvas;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, context });
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
   let quality = 1;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = true;
@@ -607,7 +612,7 @@ export async function createDesk({
   resize();
   await nextTask();
   await Promise.race([renderer.compileAsync(scene, camera), wait(LONGEST_COMPILE_MS)]);
-  const stop = whileVisible(canvas, frame);
+  const stop = whileVisible(canvas, frame, SMALLEST_VISIBLE_SHARE);
 
   function replaceMap(material: THREE.MeshStandardMaterial, map: THREE.Texture) {
     material.map?.dispose();
