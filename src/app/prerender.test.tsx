@@ -86,6 +86,13 @@ it.each([
     });
 
     expect(screen.getByRole('main')).toBe(main);
+    if (path === '/en/missing') {
+      expect(await screen.findByRole('link', { name: 'Back to portfolio' })).toHaveAttribute(
+        'href',
+        '/en',
+      );
+    }
+    if (!isHome) expect(main).toHaveTextContent('1 × ' + path);
     if (isHome) expect(document.querySelector('button[type="submit"]')).toBeEnabled();
     expect(onRecoverableError).not.toHaveBeenCalled();
     expect(consoleError).not.toHaveBeenCalled();

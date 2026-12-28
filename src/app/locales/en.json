@@ -188,7 +188,12 @@
   "notFound": {
     "title": "This page does not exist",
     "description": "The address may have changed or the page may never have existed.",
-    "action": "Back to portfolio"
+    "action": "Back to portfolio",
+    "ticket": "Receipt 404",
+    "missing": "Not found",
+    "total": "0 pages",
+    "suggestions": "Perhaps you wanted",
+    "thanks": "Thank you for visiting"
   },
   "routeError": {
     "metaTitle": "Something went wrong - chanuar.com",

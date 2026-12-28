@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation, useMatches } from 'react-router';
+import { useHydrated } from './browser';
 
 export type Page = 'home' | 'notFound';
 
@@ -9,7 +10,12 @@ export function RouteEnvironment() {
   const matches = useMatches();
   const location = useLocation();
   const name = (matches.at(-1)?.handle as Page | undefined) ?? 'notFound';
-  const language = name === 'home' && location.pathname === '/en' ? 'en' : 'es';
+  const isHydrated = useHydrated();
+  const isEnglish =
+    name === 'home'
+      ? location.pathname === '/en'
+      : isHydrated && location.pathname.startsWith('/en/');
+  const language = isEnglish ? 'en' : 'es';
   const meta = {
     home: {
       title: `Carlos Chanuar | ${t('home.role', { lng: language })}`,
