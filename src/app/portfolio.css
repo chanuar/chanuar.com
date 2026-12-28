@@ -839,10 +839,10 @@ input[type='range']::-moz-range-thumb {
 .document {
   position: sticky;
   top: 104px;
+  padding-bottom: 6px;
   border-radius: 18px;
   background: #fbfcff;
   color: #1a2138;
-  overflow: hidden;
   box-shadow: 0 40px 80px -32px rgb(0 0 0 / 0.6);
 }
 
@@ -855,6 +855,7 @@ input[type='range']::-moz-range-thumb {
   gap: 4px 16px;
   padding: 18px 28px;
   border-bottom: 1px solid #dde2ee;
+  border-radius: 18px 18px 0 0;
   background: #fbfcff;
   font-size: 0.9375rem;
 }
@@ -864,7 +865,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 .document-view {
-  height: 480px;
+  height: 474px;
   overflow: hidden;
   transition: opacity 240ms ease;
 }
@@ -2383,4 +2384,29 @@ footer.site .wrap {
   .hero {
     padding-top: 132px;
   }
+}
+
+.rehearsal {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  opacity: 0.001;
+  pointer-events: none;
+}
+
+.rehearsal > * {
+  position: absolute;
+  inset: 0;
+  transform: scale(0.4);
+  transform-origin: top left;
+  min-height: 0;
+  padding: 0;
+}
+
+.rehearsal > * > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 600px;
 }

@@ -10,7 +10,7 @@ function scrubScenes(gsap: Gsap) {
       y: 30 + index * 34,
       ease: 'none',
       scrollTrigger: {
-        trigger: '.windows',
+        trigger: '#refined-windows',
         start: 'top bottom',
         end: 'bottom bottom',
         scrub: 0.4,
@@ -18,13 +18,13 @@ function scrubScenes(gsap: Gsap) {
     });
   });
   gsap.fromTo(
-    '.menubox-shot',
+    '#menubox .menubox-shot',
     { y: 90, rotation: 3 },
     {
       y: -30,
       rotation: -1.5,
       ease: 'none',
-      scrollTrigger: { trigger: '.menubox', start: 'top bottom', end: 'bottom top', scrub: 0.5 },
+      scrollTrigger: { trigger: '#menubox', start: 'top bottom', end: 'bottom top', scrub: 0.5 },
     },
   );
   gsap.fromTo(
@@ -37,25 +37,29 @@ function scrubScenes(gsap: Gsap) {
       scrollTrigger: { trigger: '.sanrio', start: 'top bottom', end: 'bottom top', scrub: true },
     },
   );
-  gsap.from('.skin', {
+  gsap.from('#skinfolio .skin', {
     y: (index: number) => (1 - index) * 120,
     rotation: 0,
     ease: 'none',
-    scrollTrigger: { trigger: '.skins', start: 'top 85%', end: 'top 20%', scrub: 0.5 },
+    scrollTrigger: { trigger: '#skinfolio', start: 'top 85%', end: 'top 20%', scrub: 0.5 },
   });
-  gsap.from('.postcard', {
+  gsap.from('#contacto .postcard', {
     y: 120,
     rotation: -7,
     ease: 'none',
-    scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'top 25%', scrub: 0.6 },
+    scrollTrigger: { trigger: '#contacto', start: 'top bottom', end: 'top 25%', scrub: 0.6 },
   });
 }
 
 function stampPostcard(gsap: Gsap) {
   gsap
-    .timeline({ scrollTrigger: { trigger: '.stamp', start: 'top 70%' } })
-    .from('.stamp', { scale: 1.5, opacity: 0, duration: 0.4, ease: 'power3.out' })
-    .from('.postmark', { scale: 1.3, opacity: 0, duration: 0.3, ease: 'power4.out' }, 0.45);
+    .timeline({ scrollTrigger: { trigger: '#contacto .stamp', start: 'top 70%' } })
+    .from('#contacto .stamp', { scale: 1.5, opacity: 0, duration: 0.4, ease: 'power3.out' })
+    .from(
+      '#contacto .postmark',
+      { scale: 1.3, opacity: 0, duration: 0.3, ease: 'power4.out' },
+      0.45,
+    );
 }
 
 export function usePortfolioMotion() {

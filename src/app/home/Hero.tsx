@@ -6,6 +6,7 @@ import { PROJECT_IDS, type ProjectId } from '../projectIds';
 import type { Desk } from '../scene/desk';
 import { dropBelow } from '../scene/framing';
 import { canaryHour, formatHour, startHour, sunAt } from '../scene/sky';
+import { rehearseEffects } from './rehearse';
 
 const POSTER_HOUR = 11;
 const SPACE_BELOW_COPY = 24;
@@ -121,6 +122,7 @@ export function Hero() {
     async function start(element: HTMLCanvasElement, text: HTMLElement) {
       await whenIdle();
       if (!isCurrent) return;
+      rehearseEffects(document.body);
       const context = openGraphics(element);
       if (!context) {
         setIsFlat(true);
