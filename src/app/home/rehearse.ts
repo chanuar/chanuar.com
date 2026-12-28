@@ -32,6 +32,7 @@ function copyOf(effect: Element) {
 export function rehearseEffects(page: Element) {
   if (hasRehearsed) return;
   hasRehearsed = true;
+  page.querySelector('.menubox-shot')?.setAttribute('loading', 'eager');
   const rehearsal = document.createElement('div');
   rehearsal.className = 'rehearsal';
   rehearsal.inert = true;
