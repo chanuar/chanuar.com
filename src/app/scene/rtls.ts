@@ -1,6 +1,7 @@
-import { clamp } from './sky';
+import { clamp, lerp } from './sky';
 
 type Point = { x: number; y: number };
+type Reading = { position: Point; ranges: number[] };
 
 export const ROOM = { width: 13.95, depth: 5.86 };
 export const ANCHORS: Point[] = [
@@ -23,7 +24,10 @@ const WALK: Point[] = [
 ];
 const NOISE_IN_METRES = 0.11;
 const SAMPLE_EVERY_MS = 90;
-const TRAIL_LENGTH = 46;
+const WRITE_EVERY_MS = 200;
+const TRACE_EVERY_MS = 45;
+const TRAIL_LENGTH = 90;
+const FOLLOW_SPEED = 9;
 const WALL_MARGIN = 0.25;
 
 function gaussian() {
@@ -55,84 +59,147 @@ export function trilaterate(distances: number[], guess: Point): Point {
   return { x, y };
 }
 
+function createPlanView(canvas: HTMLCanvasElement) {
+  const context = canvas.getContext('2d');
+  let scale = 1;
+
+  function resize() {
+    const ratio = Math.min(window.devicePixelRatio, 2);
+    canvas.width = Math.round(canvas.clientWidth * ratio);
+    canvas.height = Math.round(canvas.clientHeight * ratio);
+    scale = canvas.width / ROOM.width;
+  }
+
+  function circle(point: Point, radius: number) {
+    context?.beginPath();
+    context?.arc(point.x, point.y, Math.max(0, radius), 0, Math.PI * 2);
+  }
+
+  function draw({ position, ranges, trail }: Reading & { trail: Point[] }) {
+    if (!context) return;
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.scale(scale, scale);
+
+    context.lineWidth = 0.02;
+    context.strokeStyle = 'rgb(242 245 255 / 0.34)';
+    ANCHORS.forEach((anchor, index) => {
+      circle(anchor, ranges[index] ?? 0);
+      context.stroke();
+    });
+
+    context.strokeStyle = 'rgb(242 245 255 / 0.6)';
+    context.setLineDash([0.1, 0.1]);
+    context.beginPath();
+    ANCHORS.forEach((anchor) => {
+      context.moveTo(anchor.x, anchor.y);
+      context.lineTo(position.x, position.y);
+    });
+    context.stroke();
+    context.setLineDash([]);
+
+    context.strokeStyle = '#ffd166';
+    context.lineWidth = 0.05;
+    context.lineCap = 'round';
+    const path = [...trail, position];
+    path.slice(1).forEach((point, index) => {
+      const from = path[index] ?? point;
+      context.globalAlpha = (index + 1) / path.length;
+      context.beginPath();
+      context.moveTo(from.x, from.y);
+      context.lineTo(point.x, point.y);
+      context.stroke();
+    });
+    context.globalAlpha = 1;
+
+    context.fillStyle = 'rgb(255 209 102 / 0.24)';
+    circle(position, 0.34);
+    context.fill();
+    context.fillStyle = '#ffd166';
+    circle(position, 0.13);
+    context.fill();
+  }
+
+  return { resize, draw };
+}
+
 export function startRtls(root: HTMLElement) {
   const all = <T extends Element>(selector: string) => [...root.querySelectorAll<T>(selector)];
   const [plan] = all<SVGSVGElement>('.plan svg');
+  const [canvas] = all<HTMLCanvasElement>('.plan canvas');
   const [handle] = all<HTMLElement>('.tag-handle');
-  const circles = all('.range');
-  const rays = all('.ray');
-  const marks = all('.estimate, .estimate-halo');
-  const [trail] = all('.trail');
   const distanceOutputs = all('[data-anchor]');
   const [estimateOutput] = all('[data-estimate]');
   const [errorOutput] = all('[data-error]');
-  if (!plan || !handle) throw new Error('Missing RTLS floor plan');
+  if (!plan || !canvas || !handle) throw new Error('Missing RTLS floor plan');
 
+  const view = createPlanView(canvas);
   const listeners = new AbortController();
   const { signal } = listeners;
   const tag = { ...START };
-  let estimate = { ...START };
-  let distances: number[] = [];
-  let history: string[] = [];
+  let measured: Reading = { position: { ...START }, ranges: [] };
+  let shown = measured;
+  let trail: Point[] = [];
   let isAnimated = false;
   let isManual = false;
   let isDragging = false;
   let walked = 0;
   let sampledAt = 0;
+  let writtenAt = 0;
+  let tracedAt = 0;
   let format = (value: number) => value.toFixed(2);
 
   function placeHandle() {
-    if (!handle) return;
-    handle.style.left = `${(tag.x / ROOM.width) * 100}%`;
-    handle.style.top = `${(tag.y / ROOM.depth) * 100}%`;
-    handle.setAttribute('aria-valuetext', `${format(tag.x)} m, ${format(tag.y)} m`);
-    handle.setAttribute('aria-valuenow', tag.x.toFixed(2));
+    if (!handle || !canvas) return;
+    const scale = canvas.clientWidth / ROOM.width;
+    handle.style.transform = `translate(${tag.x * scale}px, ${tag.y * scale}px)`;
+  }
+
+  function describeHandle() {
+    handle?.setAttribute('aria-valuetext', `${format(tag.x)} m, ${format(tag.y)} m`);
+    handle?.setAttribute('aria-valuenow', tag.x.toFixed(2));
   }
 
   function sample() {
-    distances = ANCHORS.map((anchor, index) => {
-      const measured =
-        Math.hypot(tag.x - anchor.x, tag.y - anchor.y) + gaussian() * NOISE_IN_METRES;
-      const last = distances[index] ?? measured;
-      return last + (measured - last) * 0.55;
+    const ranges = ANCHORS.map((anchor, index) => {
+      const range = Math.hypot(tag.x - anchor.x, tag.y - anchor.y) + gaussian() * NOISE_IN_METRES;
+      return lerp(measured.ranges[index] ?? range, range, 0.55);
     });
-    const solution = trilaterate(distances, estimate);
-    estimate = {
-      x: estimate.x + (solution.x - estimate.x) * 0.6,
-      y: estimate.y + (solution.y - estimate.y) * 0.6,
+    const { position } = measured;
+    const solution = trilaterate(ranges, position);
+    measured = {
+      ranges,
+      position: { x: lerp(position.x, solution.x, 0.6), y: lerp(position.y, solution.y, 0.6) },
     };
-    const x = estimate.x.toFixed(3);
-    const y = estimate.y.toFixed(3);
-    history = [...history.slice(-TRAIL_LENGTH), `${x},${y}`];
-    trail?.setAttribute('points', history.join(' '));
-    distances.forEach((distance, index) => {
-      circles[index]?.setAttribute('r', distance.toFixed(3));
-      const output = distanceOutputs[index];
-      if (output) output.textContent = `${format(distance)} m`;
+  }
+
+  function write() {
+    const { position, ranges } = measured;
+    distanceOutputs.forEach((output, index) => {
+      output.textContent = `${format(ranges[index] ?? 0)} m`;
     });
-    rays.forEach((ray) => {
-      ray.setAttribute('x2', x);
-      ray.setAttribute('y2', y);
-    });
-    marks.forEach((mark) => {
-      mark.setAttribute('cx', x);
-      mark.setAttribute('cy', y);
-    });
-    const error = Math.hypot(estimate.x - tag.x, estimate.y - tag.y);
     if (estimateOutput)
-      estimateOutput.textContent = `${format(estimate.x)} · ${format(estimate.y)} m`;
-    if (errorOutput) errorOutput.textContent = `${Math.round(error * 100)} cm`;
+      estimateOutput.textContent = `${format(position.x)} · ${format(position.y)} m`;
+    if (errorOutput) {
+      const error = Math.hypot(position.x - tag.x, position.y - tag.y);
+      errorOutput.textContent = `${Math.round(error * 100)} cm`;
+    }
+    describeHandle();
   }
 
   function settle() {
     for (let i = 0; i < 12; i += 1) sample();
-    history = history.slice(-1);
+    shown = measured;
+    trail = [];
+    write();
+    view.draw({ ...shown, trail });
   }
 
   function moveTo(x: number, y: number) {
     tag.x = clamp(x, WALL_MARGIN, ROOM.width - WALL_MARGIN);
     tag.y = clamp(y, WALL_MARGIN, ROOM.depth - WALL_MARGIN);
     placeHandle();
+    describeHandle();
     if (!isAnimated) settle();
   }
 
@@ -194,6 +261,13 @@ export function startRtls(root: HTMLElement) {
     { signal },
   );
 
+  const sizeObserver = new ResizeObserver(() => {
+    view.resize();
+    placeHandle();
+    view.draw({ ...shown, trail });
+  });
+  sizeObserver.observe(canvas);
+  view.resize();
   placeHandle();
   settle();
 
@@ -204,8 +278,7 @@ export function startRtls(root: HTMLElement) {
     },
     formatWith(next: typeof format) {
       format = next;
-      placeHandle();
-      sample();
+      write();
     },
     tick(now: number, secondsElapsed: number) {
       if (!isManual) {
@@ -223,7 +296,28 @@ export function startRtls(root: HTMLElement) {
         sampledAt = now;
         sample();
       }
+      const follow = 1 - Math.exp(-secondsElapsed * FOLLOW_SPEED);
+      const { position, ranges } = measured;
+      shown = {
+        position: {
+          x: lerp(shown.position.x, position.x, follow),
+          y: lerp(shown.position.y, position.y, follow),
+        },
+        ranges: ranges.map((range, index) => lerp(shown.ranges[index] ?? range, range, follow)),
+      };
+      if (now - tracedAt > TRACE_EVERY_MS) {
+        tracedAt = now;
+        trail = [...trail.slice(1 - TRAIL_LENGTH), shown.position];
+      }
+      if (now - writtenAt > WRITE_EVERY_MS) {
+        writtenAt = now;
+        write();
+      }
+      view.draw({ ...shown, trail });
     },
-    dispose: () => listeners.abort(),
+    dispose() {
+      sizeObserver.disconnect();
+      listeners.abort();
+    },
   };
 }

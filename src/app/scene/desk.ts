@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { ProjectId } from '../projectIds';
+import { dropBelow, fieldOfView, isPortrait, PORTRAIT_DISTANCE } from './framing';
 import { release, sheet, slab, stoneMesh, studio } from './models';
 import { nextQuality, STILL } from './quality';
 import { clamp, lerp, sunAt } from './sky';
@@ -54,6 +55,8 @@ const QUALITY_CHECK_MS = 900;
 const PAUSE_MS = 1000;
 const LONGEST_COMPILE_MS = 1500;
 const CLICK_TRAVEL = 6;
+const ROUTE_START = 0.42;
+const ROUTE_PHASE = Math.asin(ROUTE_START * 2 - 1);
 
 const LANDSCAPE: Record<ObjectId, Placement> = {
   sanriogang: { x: 1.4, z: -1.32, turn: 0.09, scale: 1 },
@@ -75,8 +78,6 @@ const PORTRAIT: Record<ObjectId, Placement> = {
 
 const LANDSCAPE_LIMITS = { left: -4.6, right: 4.6, back: -2.2, front: 2.6 };
 const PORTRAIT_LIMITS = { left: -2.2, right: 2.2, back: -3, front: 6 };
-
-const SLEEVE_REACH = 1.4;
 
 const REACH: Record<ProjectId, number> = {
   sanriogang: 1.42,
@@ -374,23 +375,20 @@ export async function createDesk({
   function resize() {
     const { width, height } = container.getBoundingClientRect();
     if (!width || !height) return;
-    const aspect = width / height;
-    const portrait = aspect < 0.95;
+    const portrait = isPortrait(width, height);
     layout = portrait ? PORTRAIT : LANDSCAPE;
     limits = portrait ? PORTRAIT_LIMITS : LANDSCAPE_LIMITS;
     updatePixelRatio();
     renderer.setSize(width, height, false);
-    camera.aspect = aspect;
+    camera.aspect = width / height;
+    camera.fov = fieldOfView(width, height);
     if (portrait) {
-      const distance = 2.95 / (Math.tan((camera.fov * Math.PI) / 360) * aspect);
-      const direction = new THREE.Vector3(0, 0.9, 0.44).normalize().multiplyScalar(distance);
       center.set(0, 0, 0.9);
-      camera.position.copy(direction).add(center);
+      camera.position.set(0, 0.9, 0.44).setLength(PORTRAIT_DISTANCE).add(center);
       camera.lookAt(center);
     } else {
-      const spread = clamp(1.6 / aspect, 0.86, 1.32);
       center.set(0, 0, 0);
-      camera.position.set(0, 11.6 * spread, 7.1 * spread);
+      camera.position.set(0, 11.6, 7.1);
       camera.lookAt(0, 0, 0.12);
     }
     camera.updateProjectionMatrix();
@@ -403,13 +401,9 @@ export async function createDesk({
       object.group.scale.setScalar(place.scale);
     });
     applyLight();
-    camera.clearViewOffset();
-    if (!portrait) return;
-    camera.updateMatrixWorld();
-    const { x, z, scale } = layout.sanriogang;
-    const sleeveTop = (1 - projected.set(x, 0, z - SLEEVE_REACH * scale).project(camera).y) / 2;
-    const overlap = contentBottom() - sleeveTop * height;
-    if (overlap > 0) camera.setViewOffset(width, height, 0, -overlap, width, height);
+    const drop = dropBelow(contentBottom(), width, height);
+    if (drop > 0) camera.setViewOffset(width, height, 0, -drop, width, height);
+    else camera.clearViewOffset();
   }
 
   const projected = new THREE.Vector3();
@@ -578,7 +572,7 @@ export async function createDesk({
     if (isOpen && isAnimated) record.rotation.y -= delta * 2.4;
     if (isAnimated) {
       beam.draw(clock);
-      const travel = (Math.sin(clock * 0.28 - Math.PI / 2) + 1) / 2;
+      const travel = (Math.sin(clock * 0.28 + ROUTE_PHASE) + 1) / 2;
       route.getPointAt(travel, pin.position);
       look.x = lerp(look.x, Math.abs(pointer.x) > 1 ? 0 : pointer.x, ease * 0.25);
       look.y = lerp(look.y, Math.abs(pointer.y) > 1 ? 0 : pointer.y, ease * 0.25);
@@ -606,7 +600,7 @@ export async function createDesk({
     return { x: (projected.x + 1) / 2, y: (1 - projected.y) / 2 };
   }
 
-  route.getPointAt(0.42, pin.position);
+  route.getPointAt(ROUTE_START, pin.position);
   const sizeObserver = new ResizeObserver(resize);
   sizeObserver.observe(container);
   canvas.addEventListener('webglcontextlost', onLost, { signal });

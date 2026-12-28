@@ -4,9 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { useHydrated, useMotionAllowed } from '../browser';
 import { PROJECT_IDS, type ProjectId } from '../projectIds';
 import type { Desk } from '../scene/desk';
+import { dropBelow } from '../scene/framing';
 import { canaryHour, formatHour, startHour, sunAt } from '../scene/sky';
 
-const DAWN = 8.6;
+const POSTER_HOUR = 11;
 const SPACE_BELOW_COPY = 24;
 
 function supportsScene() {
@@ -19,6 +20,8 @@ function supportsScene() {
   return context !== null;
 }
 
+const bottomOf = (copy: HTMLElement) => copy.offsetTop + copy.offsetHeight + SPACE_BELOW_COPY;
+
 function whenIdle() {
   return new Promise<void>((resolve) => {
     if ('requestIdleCallback' in window) requestIdleCallback(() => resolve(), { timeout: 800 });
@@ -30,6 +33,7 @@ export function Hero({ headline }: { headline: RefObject<HTMLSpanElement | null>
   const { t, i18n } = useTranslation();
   const animate = useMotionAllowed();
   const isHydrated = useHydrated();
+  const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const links = useRef(new Map<ProjectId, HTMLAnchorElement>());
@@ -72,6 +76,18 @@ export function Hero({ headline }: { headline: RefObject<HTMLSpanElement | null>
   }
 
   useEffect(() => {
+    const surface = stage.current;
+    const content = copy.current;
+    if (!surface || !content) return;
+    const observer = new ResizeObserver(() => {
+      const drop = dropBelow(bottomOf(content), surface.clientWidth, surface.clientHeight);
+      surface.style.setProperty('--drop', `${drop}px`);
+    });
+    observer.observe(surface);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const surface = canvas.current;
     const content = copy.current;
     if (!surface || !content) return;
@@ -98,7 +114,7 @@ export function Hero({ headline }: { headline: RefObject<HTMLSpanElement | null>
       const scene = await createDesk({
         canvas: element,
         labels: currentLabels(),
-        contentBottom: () => text.offsetTop + text.offsetHeight + SPACE_BELOW_COPY,
+        contentBottom: () => bottomOf(text),
         onSelect: (id) =>
           anchors
             .get(id)
@@ -153,13 +169,14 @@ export function Hero({ headline }: { headline: RefObject<HTMLSpanElement | null>
     const light = sweep.current;
     if (!desk || !animate || light.hasPlayed || openingHour === null) return;
     light.hasPlayed = true;
-    if (!sunAt(openingHour).isDay || !sunAt(DAWN).isDay) return;
-    light.hour = Math.max(openingHour - 2.4, DAWN);
+    if (!sunAt(openingHour).isDay || openingHour === POSTER_HOUR) return;
+    light.hour = POSTER_HOUR;
+    desk.light(POSTER_HOUR);
     gsap.to(light, {
       hour: openingHour,
       duration: 2.4,
       ease: 'power3.inOut',
-      onUpdate: () => setChosenHour(light.hour),
+      onUpdate: () => desk.light(light.hour),
     });
     return () => gsap.killTweensOf(light);
   }, [desk, animate, openingHour]);
@@ -168,7 +185,10 @@ export function Hero({ headline }: { headline: RefObject<HTMLSpanElement | null>
 
   return (
     <section className={`hero ${status}`} aria-labelledby="hero-title">
-      <canvas ref={canvas} className="desk" aria-hidden="true" />
+      <div ref={stage} className="desk-stage" aria-hidden="true">
+        <div className="poster" />
+        <canvas ref={canvas} className="desk" />
+      </div>
       <div ref={copy} className="hero-copy">
         <h1 id="hero-title" data-enter>
           <span key={i18n.language} ref={headline}>

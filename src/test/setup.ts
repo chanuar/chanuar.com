@@ -19,6 +19,11 @@ if (typeof window !== 'undefined') {
       return [];
     }
   };
+  window.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
   window.matchMedia = (query) =>
     Object.assign(new EventTarget(), {
       matches: query === '(prefers-reduced-motion: reduce)',

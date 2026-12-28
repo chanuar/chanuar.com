@@ -47,14 +47,8 @@ export function Rtls() {
         <div ref={live} className="rtls-live">
           <div>
             <div className="plan">
+              <canvas aria-hidden="true" />
               <svg viewBox={`0 0 ${ROOM.width} ${ROOM.depth}`} aria-hidden="true">
-                {ANCHORS.map(({ x, y }, index) => (
-                  <circle key={index} className="range" cx={x} cy={y} />
-                ))}
-                {ANCHORS.map(({ x, y }, index) => (
-                  <line key={index} className="ray" x1={x} y1={y} x2={START.x} y2={START.y} />
-                ))}
-                <polyline className="trail" />
                 {ANCHORS.map(({ x, y }, index) => {
                   const isLeft = x < ROOM.width / 2;
                   return (
@@ -77,8 +71,6 @@ export function Rtls() {
                     </g>
                   );
                 })}
-                <circle className="estimate-halo" cx={START.x} cy={START.y} r="0.34" />
-                <circle className="estimate" cx={START.x} cy={START.y} r="0.13" />
               </svg>
               <span
                 className="tag-handle"

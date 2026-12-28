@@ -2,6 +2,17 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 import { createServer } from 'vite';
 
+const PORTRAIT = ['(max-width: 900px)', '(min-width: 901px) and (max-aspect-ratio: 19/20)'];
+const LANDSCAPE = ['(min-width: 901px) and (min-aspect-ratio: 19/20)'];
+const inScheme = (scheme, sizes) =>
+  sizes.map((size) => `(prefers-color-scheme: ${scheme}) and ${size}`).join(', ');
+const POSTERS = [
+  ['day', inScheme('light', LANDSCAPE)],
+  ['night', inScheme('dark', LANDSCAPE)],
+  ['day-portrait', inScheme('light', PORTRAIT)],
+  ['night-portrait', inScheme('dark', PORTRAIT)],
+];
+
 const vite = await createServer({
   mode: 'production',
   server: { middlewareMode: true, hmr: false, watch: null },
@@ -36,6 +47,14 @@ try {
       preload.setAttribute(name, value);
     }
     rendered.window.document.head.appendChild(preload);
+    for (const [name, media] of file === '404.html' ? [] : POSTERS) {
+      const poster = rendered.window.document.createElement('link');
+      poster.setAttribute('rel', 'preload');
+      poster.setAttribute('as', 'image');
+      poster.setAttribute('media', media);
+      poster.setAttribute('href', `/desk/${name}${path === '/en' ? '-en' : ''}.webp`);
+      rendered.window.document.head.appendChild(poster);
+    }
     for (const asset of template.window.document.querySelectorAll(
       'script[src], link[rel="stylesheet"], link[rel="modulepreload"]',
     )) {
