@@ -10,6 +10,7 @@ type Place = (index: number, seed: Seed, time: number) => Dot;
 
 const COUNT = 840;
 const STILL_TIME = 3.2;
+const ALPHA_STEPS = 20;
 const GATES = [0.36, 0.64] as const;
 const LANES = 13;
 const GROUP_COLORS = ['#9aa8ff', '#7ee2b8', '#ffd166', '#ff9ecf', '#8fd3ff'];
@@ -317,6 +318,7 @@ export function createDots(
     if (fading > 0.01) outlines[first]?.(fading, drawTime, colors);
     if (rising > 0.01) outlines[second]?.(rising, drawTime, colors);
 
+    const batches = new Map<string, { alpha: number; color: string; path: Path2D }>();
     seeds.forEach((seed, dot) => {
       const from = places[first](dot, seed, drawTime);
       const to = places[second](dot, seed, drawTime);
@@ -326,15 +328,22 @@ export function createDots(
       const x = px(lerp(from.x, to.x, local) + swirl);
       const y = py(lerp(from.y, to.y, local) - swirl * 0.6);
       const size = lerp(from.size, to.size, local) * unit;
-      pen.globalAlpha = lerp(from.alpha, to.alpha, local);
-      pen.fillStyle = toneColor((local < 0.5 ? from : to).tone, colors);
-      pen.beginPath();
+      const alpha = Math.round(lerp(from.alpha, to.alpha, local) * ALPHA_STEPS) / ALPHA_STEPS;
+      const color = toneColor((local < 0.5 ? from : to).tone, colors);
+      const key = `${color} ${alpha}`;
+      const batch = batches.get(key) ?? { alpha, color, path: new Path2D() };
+      batches.set(key, batch);
       if (lerp(from.page, to.page, local) > 0.5) {
-        pen.rect(x - size, y - size * 1.3, size * 2, size * 2.6);
+        batch.path.rect(x - size, y - size * 1.3, size * 2, size * 2.6);
       } else {
-        pen.arc(x, y, size, 0, Math.PI * 2);
+        batch.path.moveTo(x + size, y);
+        batch.path.arc(x, y, size, 0, Math.PI * 2);
       }
-      pen.fill();
+    });
+    batches.forEach(({ alpha, color, path }) => {
+      pen.globalAlpha = alpha;
+      pen.fillStyle = color;
+      pen.fill(path);
     });
     pen.globalAlpha = 1;
   }
